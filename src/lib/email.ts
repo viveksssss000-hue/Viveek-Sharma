@@ -79,7 +79,7 @@ export async function notifyPilotRequest(data: PilotInput) {
         ${row("Software", data.software.join(", "))}
         ${row("Hours a week, long term", data.hours)}
       </table>
-      <p style="font-family:system-ui,sans-serif;font-size:15px"><strong>What they want done in the 20 hours:</strong></p>
+      <p style="font-family:system-ui,sans-serif;font-size:15px"><strong>What they want done in the 10 hours:</strong></p>
       <p style="font-family:system-ui,sans-serif;font-size:15px;white-space:pre-wrap">${esc(
         data.scope
       )}</p>
@@ -112,7 +112,7 @@ export async function sendPilotAcknowledgement(data: PilotInput) {
     text: [
       `Hi ${firstName},`,
       "",
-      "Thanks for asking about a free 20-hour pilot. I have your request and I will reply personally within one business day, usually sooner - we are in India, so it may well be waiting for you in the morning.",
+      "Thanks for asking about a free 10-hour pilot. I have your request and I will reply personally within one business day, usually sooner - we are in India, so it may well be waiting for you in the morning.",
       "",
       `If it is easier to just talk, here is my calendar: ${bookingLink}`,
       "",

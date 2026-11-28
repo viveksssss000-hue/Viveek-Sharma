@@ -232,6 +232,6 @@ export const faqs = [
   },
   {
     q: "Can we start with a cleanup project before committing to a monthly person?",
-    a: "Yes, and many firms do. We quote the cleanup as a fixed hour estimate, you approve it, and if it goes well you convert to a monthly arrangement with the same person. The free 20-hour pilot can be spent on a cleanup.",
+    a: "Yes, and many firms do. We quote the cleanup as a fixed hour estimate, you approve it, and if it goes well you convert to a monthly arrangement with the same person. The free 10-hour pilot can be spent on a cleanup.",
   },
 ] as const;

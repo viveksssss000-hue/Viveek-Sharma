@@ -84,8 +84,8 @@ export const reservedRoutes = [
 export const microcopy = {
   bookCall: "Book a 20-minute call",
   seeHowItWorks: "See how it works",
-  startPilot: "Start with a free 20-hour pilot",
-  pilotSubmit: "Request a free 20-hour pilot",
+  startPilot: "Start with a free 10-hour pilot",
+  pilotSubmit: "Request a free 10-hour pilot",
   submitting: "Sending...",
   menuOpen: "Open menu",
   menuClose: "Close menu",
@@ -164,7 +164,7 @@ export const footer = {
       heading: "Get started",
       links: [
         { label: microcopy.bookCall, href: routes.bookACall },
-        { label: "Free 20-hour pilot", href: routes.freePilot },
+        { label: "Free 10-hour pilot", href: routes.freePilot },
         { label: "What it costs", href: routes.pricing },
       ],
     },
@@ -214,7 +214,7 @@ export const closingCta = {
   h2: "Find out what one bookkeeper would do for your firm.",
   body: "A 20-minute video call. We will tell you what it costs, how many of your clients one person could carry, and whether we are the right fit - including if we are not.",
   buttonLabel: microcopy.bookCall,
-  linkLabel: "Or try us on real work with a free 20-hour pilot",
+  linkLabel: "Or try us on real work with a free 10-hour pilot",
   linkHref: routes.freePilot,
 } as const;
 

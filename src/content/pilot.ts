@@ -6,14 +6,14 @@
  * published week-by-week pilot plan is a real differentiator.
  *
  * The brand voice bans the word "trial" (spec 3.6) - it is always a "free
- * 20-hour pilot", which is specific and sounds professional.
+ * 10-hour pilot", which is specific and sounds professional.
  */
 
 import { microcopy, routes } from "@/content/global";
 import { pilotSettings } from "@/lib/settings";
 
 export const header = {
-  h1: "Try us on real work. 20 hours, free.",
+  h1: "Try us on real work. 10 hours, free.",
   intro:
     "Reading a website tells you very little about whether someone can reconcile a messy bank account. So do the obvious thing: give us a real job and see what comes back.",
 } as const;
@@ -21,7 +21,7 @@ export const header = {
 export const whatItIs = {
   h2: "What the pilot is",
   items: [
-    "20 hours of work from one of our bookkeepers, at no charge.",
+    "10 hours of work from one of our bookkeepers, at no charge.",
     "On your real clients, in your real software, using your real process.",
     "Spread over two weeks, or faster if you need it faster.",
     "Reviewed by a senior team lead before it reaches you, exactly as it would be if you were a client.",
@@ -82,7 +82,7 @@ export const cta = {
 /* ------------------------------------------------------------------ */
 
 export const formCopy = {
-  heading: "Request a free 20-hour pilot",
+  heading: "Request a free 10-hour pilot",
   intro:
     "Ten questions, no phone number, and a real person reads every one of these.",
   labels: {
@@ -92,7 +92,7 @@ export const formCopy = {
     firmWebsite: "Firm website",
     state: "Which state are you in?",
     software: "What accounting software do your clients use?",
-    scope: "What would you like us to do in the 20 hours?",
+    scope: "What would you like us to do in the 10 hours?",
     hours: "Roughly how many hours a week of bookkeeping would you hand over long term?",
     anythingElse: "Anything else we should know?",
     consent: "I am happy for tryACOwork to contact me about this request.",
@@ -172,7 +172,7 @@ export const bookACall = {
   ],
   belowWidget: {
     before: "Would rather not talk yet? Try us on real work instead, with a ",
-    linkLabel: "free 20-hour pilot",
+    linkLabel: "free 10-hour pilot",
     linkHref: routes.freePilot,
     after: ".",
   },

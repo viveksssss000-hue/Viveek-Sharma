@@ -123,7 +123,7 @@ export const faqs = [
   },
   {
     q: "What if I want to start slowly?",
-    a: "Start with the free 20-hour pilot, then part-time, then move to full-time when the work justifies it. Going slowly is never penalised - the price is the same whether you start with one client or ten.",
+    a: "Start with the free 10-hour pilot, then part-time, then move to full-time when the work justifies it. Going slowly is never penalised - the price is the same whether you start with one client or ten.",
   },
   {
     q: "Can I speak to the bookkeeper directly, or does everything go through an account manager?",

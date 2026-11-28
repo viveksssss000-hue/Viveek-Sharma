@@ -69,7 +69,7 @@ export const hero = {
     "tryACOwork runs bookkeeping and accounting for US businesses and CPA firms through our own team - reconciliations, payables, receivables, payroll support, month-end close and reporting. If you would rather run your own operation, we also place experienced offshore accounting professionals with you on a dedicated basis: they work only for you, and stay on our payroll.",
   reassurance: {
     before: "No commitment. Start with a ",
-    linkLabel: "free 20-hour pilot",
+    linkLabel: "free 10-hour pilot",
     linkHref: routes.freePilot,
     after: " on real work.",
   },
@@ -163,7 +163,7 @@ export const staff = {
   h2Fallback: "Not a pool, not a queue.",
   intro:
     "Every bookkeeper on our team is a commerce graduate who has worked on US books before joining us. They are our employees, on our payroll, in our office. Here are three of them. When you book a call, we will send you real profiles of the people who could work for your firm, with work samples, before you commit to anything.",
-  buttonLabel: "Start with a free 20-hour pilot",
+  buttonLabel: "Start with a free 10-hour pilot",
 
   /**
    * Real team members only, supplied through /admin. The specification's three
@@ -277,7 +277,7 @@ export const faqs = [
   },
   {
     q: "What if the person is not right for us?",
-    a: "Tell us and we replace them, at no cost, and we do not charge you for the ramp-up time on the replacement. That is why the process starts with you interviewing candidates yourself, and with a free 20-hour pilot on real work.",
+    a: "Tell us and we replace them, at no cost, and we do not charge you for the ramp-up time on the replacement. That is why the process starts with you interviewing candidates yourself, and with a free 10-hour pilot on real work.",
   },
   {
     q: "Do I have to tell my clients?",

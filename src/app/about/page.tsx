@@ -10,8 +10,8 @@ import { CheckIcon, CrossIcon } from "@/components/ui/icons";
 import {
   beliefs,
   closing,
-  founder,
   header,
+  leaders,
   howWeHire,
   newFirm,
   whereWeAre,
@@ -60,12 +60,16 @@ export default function AboutPage() {
           <h2>Who runs it.</h2>
         )}
 
-        {/* A plain signature, not a profile card. No photograph and no
-            biography: those were placeholders and the client removed them. */}
-        <p className="mt-8 text-body">
-          <span className="font-semibold">{founder.name}</span>
-          <span className="text-ink-muted">, {founder.role}</span>
-        </p>
+        {/* Plain signatures, not profile cards. No photographs and no
+            biographies: those were placeholders and the client removed them. */}
+        <div className="mt-8 grid gap-2">
+          {leaders.map((person) => (
+            <p key={person.name} className="text-body">
+              <span className="font-semibold">{person.name}</span>
+              <span className="text-ink-muted">, {person.role}</span>
+            </p>
+          ))}
+        </div>
       </Section>
 
       {/* What we believe */}
@@ -204,7 +208,13 @@ export default function AboutPage() {
       {/* No `image`: the founder's photograph is not on the page, and marking
           up something a visitor cannot see is a guidelines violation. The name
           and role are on the page, in the signature under the story. */}
-      <PersonSchema name={founder.name} jobTitle={founder.role} />
+      {leaders.map((person) => (
+        <PersonSchema
+          key={person.name}
+          name={person.name}
+          jobTitle={person.role}
+        />
+      ))}
       <BreadcrumbSchema trail={[{ name: "About", path: routes.about }]} />
     </>
   );

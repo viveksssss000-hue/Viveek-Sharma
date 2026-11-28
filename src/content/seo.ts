@@ -16,7 +16,7 @@ export const meta: Record<string, Meta> = {
   [routes.home]: {
     title: "Bookkeeping, Accounting and Dedicated Staff | tryACOwork",
     description:
-      "Outsourced bookkeeping and accounting for US businesses and CPA firms - or hire a dedicated professional through us. Quoted in writing. Free 20-hour pilot.",
+      "Outsourced bookkeeping and accounting for US businesses and CPA firms - or hire a dedicated professional through us. Quoted in writing. Free 10-hour pilot.",
   },
   [routes.services]: {
     title: "Bookkeeping and Accounting Services | tryACOwork",
@@ -49,9 +49,9 @@ export const meta: Record<string, Meta> = {
       "A small firm built for small firms. Why we do bookkeeping only, why we publish our prices, and where we are based.",
   },
   [routes.freePilot]: {
-    title: "Free 20-Hour Bookkeeping Pilot for CPA Firms",
+    title: "Free 10-Hour Bookkeeping Pilot for CPA Firms",
     description:
-      "Try us on real client work for 20 hours, free. No card, no commitment. See the two-week plan and request a slot.",
+      "Try us on real client work for 10 hours, free. No card, no commitment. See the two-week plan and request a slot.",
   },
   [routes.bookACall]: {
     title: "Book a 20-Minute Call | tryACOwork",

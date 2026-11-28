@@ -99,6 +99,12 @@ export const whereWeAre = {
  * founder is one edit in /admin - it flows to the signature, the Person
  * structured data, the blog author block and the autoresponder signatures at
  * once.                                                                  */
+/** Both co-founders, in the order they appear on the page. */
+export const leaders = [
+  { name: site.founder.name, role: site.founder.role },
+  { name: site.secondFounder.name, role: site.secondFounder.role },
+] as const;
+
 export const founder = {
   name: site.founder.name,
   role: site.founder.role,
@@ -179,7 +185,7 @@ export const newFirm = {
   costs: {
     h4: "What it costs you",
     items: [
-      "No decade of case studies to read. What we offer instead is twenty hours of real work on your real books, free, which tells you more than a case study would.",
+      "No decade of case studies to read. What we offer instead is ten hours of real work on your real books, free, which tells you more than a case study would.",
       "No SOC 2 report. We say exactly what we do and do not hold on our security page rather than implying otherwise.",
       "If you need a large team at short notice, we are not the right firm yet. We will tell you that on the call, not in month three.",
     ],
@@ -188,7 +194,7 @@ export const newFirm = {
     "If a long client list is what you need to see before you commit, we are not there yet and we will not pretend to be. If what you need is one person doing your books properly from the first month, that we can do now.",
   links: {
     security: { label: "what we do and do not claim", href: routes.security },
-    pilot: { label: "the free 20-hour pilot", href: routes.freePilot },
+    pilot: { label: "the free 10-hour pilot", href: routes.freePilot },
   },
 } as const;
 

@@ -68,7 +68,13 @@ export const business = {
   /** e.g. "There are nine of us today." Honest number or nothing. */
   teamSizeStatement: value(settings.business.teamSizeStatement),
   founderName: value(settings.business.founderName) ?? "Sheky Goyal",
-  founderRole: value(settings.business.founderRole) ?? "Founder",
+  founderRole: value(settings.business.founderRole) ?? "Co-founder & CEO",
+  secondFounderName:
+    value((settings.business as Record<string, string>).secondFounderName) ??
+    "Naveen Sharma",
+  secondFounderRole:
+    value((settings.business as Record<string, string>).secondFounderRole) ??
+    "Co-founder, Head of Sales",
 } as const;
 
 /**

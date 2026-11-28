@@ -30,7 +30,7 @@ export const metadata: Metadata = buildMetadata(routes.freePilot);
  * competitor reviewed does it.
  *
  * The word "trial" never appears in the copy: the brand voice bans it as vague
- * and overused (spec 3.6). It is always a "free 20-hour pilot".
+ * and overused (spec 3.6). It is always a "free 10-hour pilot".
  *
  * No closing call-to-action band on this page (spec 7.11) - the form is the
  * call to action, and a second competing ask below it would only distract.

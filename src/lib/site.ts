@@ -68,6 +68,11 @@ export const site = {
     firstName: business.founderName.split(" ")[0],
     role: business.founderRole,
   },
+  /** The second co-founder, shown beside the first on the About page. */
+  secondFounder: {
+    name: business.secondFounderName,
+    role: business.secondFounderRole,
+  },
 
   teamSizeStatement: business.teamSizeStatement,
   heroImage: imageSettings.hero,
@@ -90,8 +95,9 @@ export const booking = {
 
 /** Engagement terms. Prices are not published - they are quoted after a call. */
 export const terms = {
-  /** The free pilot, in hours. Spec 14.3: keep it at 20. */
-  pilotHours: 20,
+  /** The free pilot, in hours. Spec 14.3 said 20; the client cut it to 10
+   *  on 28 November 2026, so 10 is now the figure everywhere. */
+  pilotHours: 10,
   /** Cancellation notice, in days. */
   noticeDays: 30,
 } as const;
