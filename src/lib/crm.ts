@@ -1,4 +1,4 @@
-import type { PilotInput } from "@/lib/validations";
+import type { CallRequestInput, PilotInput } from "@/lib/validations";
 
 /**
  * Storing submissions (spec 8.4).
@@ -17,7 +17,9 @@ import type { PilotInput } from "@/lib/validations";
  * outage cannot cost the visitor their submission.
  */
 
-type Lead = { form: "free_pilot" } & PilotInput;
+type Lead =
+  | ({ form: "free_pilot" } & PilotInput)
+  | ({ form: "book_call" } & CallRequestInput);
 
 export async function storeLead(lead: Lead): Promise<void> {
   const webhook = process.env.LEAD_WEBHOOK_URL;
@@ -45,17 +47,28 @@ export async function storeLead(lead: Lead): Promise<void> {
   }
 
   if (portalId && formGuid) {
-    const fields = [
-      { name: "firstname", value: lead.name },
-      { name: "email", value: lead.workEmail },
-      { name: "company", value: lead.firmName },
-      { name: "website", value: lead.firmWebsite ?? "" },
-      { name: "state", value: lead.state },
-      { name: "software", value: lead.software.join(", ") },
-      { name: "message", value: lead.scope },
-      { name: "hours_per_week", value: lead.hours },
-      { name: "lead_source", value: "website-free-pilot" },
-    ];
+    const fields =
+      lead.form === "free_pilot"
+        ? [
+            { name: "firstname", value: lead.name },
+            { name: "email", value: lead.workEmail },
+            { name: "company", value: lead.firmName },
+            { name: "website", value: lead.firmWebsite ?? "" },
+            { name: "state", value: lead.state },
+            { name: "software", value: lead.software.join(", ") },
+            { name: "message", value: lead.scope },
+            { name: "hours_per_week", value: lead.hours },
+            { name: "lead_source", value: "website-free-pilot" },
+          ]
+        : [
+            {
+              name: "firstname",
+              value: [lead.firstName, lead.lastName].filter(Boolean).join(" "),
+            },
+            { name: "email", value: lead.workEmail },
+            { name: "message", value: lead.message },
+            { name: "lead_source", value: "website-book-call" },
+          ];
 
     await fetch(
       `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formGuid}`,

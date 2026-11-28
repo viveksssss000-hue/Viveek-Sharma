@@ -37,6 +37,7 @@ export const routes = {
   terms: "/terms",
   thankYou: "/thank-you",
   thankYouCall: "/thank-you-call",
+  thankYouRequest: "/thank-you-request",
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -227,9 +228,43 @@ export const closingCtaExcludedPaths = [
   routes.freePilot,
   routes.thankYou,
   routes.thankYouCall,
+  routes.thankYouRequest,
   routes.privacy,
   routes.terms,
 ] as const;
+
+/* ------------------------------------------------------------------ */
+/* The booking-page contact form (28 November)                         */
+/* ------------------------------------------------------------------ */
+
+export const bookCallForm = {
+  eyebrow: "Contact",
+  h2: "Get in touch.",
+  intro:
+    "Fill this in and it lands straight in our inbox. A person - not a sequence - replies with two or three times for the call, usually within a few hours. Because we are in India, the reply will often be waiting for you in the morning.",
+  labels: {
+    firstName: "First name",
+    lastName: "Last name",
+    workEmail: "Work email",
+    message: "Write a message",
+    consent: "You may reply to me by email. I have read the",
+  },
+  hints: {
+    message:
+      "A couple of times that suit you, and anything you want us to know before the call. Optional - a name and an email are enough.",
+  },
+  submit: "Send message",
+  emailAlt: "Prefer your own inbox?",
+} as const;
+
+export const thankYouRequest = {
+  h1: "Got it. Watch your inbox.",
+  body1:
+    "Your note is with us. A person will reply with two or three times that work for the call - usually within a few hours, and because we are in India, often before your morning starts.",
+  body2:
+    "Nothing else happens until you pick a time. No sequence, no follow-up campaign - one reply, from a person.",
+  linkLabel: "Back to the home page",
+} as const;
 
 /* ------------------------------------------------------------------ */
 /* 404 (spec 6.4)                                                      */

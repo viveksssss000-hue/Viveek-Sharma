@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { BookCallForm } from "@/components/forms/BookCallForm";
+import { Eyebrow } from "@/components/sections/Section";
+import { bookCallForm } from "@/content/global";
 import { booking } from "@/lib/site";
 import { site } from "@/lib/site";
 
@@ -114,35 +116,46 @@ export function CalEmbed() {
 function BookingFallback({ configured }: { configured: boolean }) {
   return (
     <div className="rounded-[16px] border border-border bg-surface p-6 lg:p-8">
-      <h2 className="text-h3">
-        {configured ? "The calendar could not load" : "Email us to book a time"}
+      {/* The mailto: button this replaced made the visitor do the work -
+          open a mail client, compose, send. Now the form does it: one
+          submit, and the details land in the business inbox with reply-to
+          set to the visitor (client request, 28 November). */}
+      <Eyebrow>{bookCallForm.eyebrow}</Eyebrow>
+      <h2 className="mt-3 text-h3">
+        {configured ? "The calendar could not load" : bookCallForm.h2}
       </h2>
       <p className="mt-4 measure text-body text-ink-muted">
         {configured
-          ? "That is our fault, not yours. Email us and we will send you two or three times that work, usually within a few hours."
-          : "Send us a note with a couple of times that suit you and we will confirm one, usually within a few hours. Because we are in India, a reply will often be waiting for you in the morning."}
+          ? "That is our fault, not yours. Use the form instead - it reaches the same inbox, and we will reply with two or three times that work."
+          : bookCallForm.intro}
       </p>
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
-        {/* whitespace-normal overrides the Button default of nowrap. The
-            label carries a full email address, and at 360px in Archivo its
-            min-content width forced the grid track 10px past the viewport.
-            Wrapping is better than a horizontally scrolling page. */}
-        <Button asChild className="whitespace-normal text-center">
-          <a href={`mailto:${site.email}?subject=Booking a 20-minute call`}>
-            Email {site.email}
-          </a>
-        </Button>
-        {booking.fallbackUrl && (
-          <Link
-            href={booking.fallbackUrl}
-            target="_blank"
-            rel="noopener"
-            className="text-fern underline decoration-2 underline-offset-4 hover:decoration-[3px]"
-          >
-            Or open the calendar in a new tab
-          </Link>
-        )}
+
+      <div className="mt-8">
+        <BookCallForm />
       </div>
+
+      <p className="mt-6 text-small text-ink-muted">
+        {bookCallForm.emailAlt}{" "}
+        <a
+          href={`mailto:${site.email}?subject=Booking a 20-minute call`}
+          className="text-fern underline underline-offset-2"
+        >
+          {site.email}
+        </a>
+        {booking.fallbackUrl && (
+          <>
+            {" · "}
+            <Link
+              href={booking.fallbackUrl}
+              target="_blank"
+              rel="noopener"
+              className="text-fern underline underline-offset-2"
+            >
+              Open the calendar in a new tab
+            </Link>
+          </>
+        )}
+      </p>
     </div>
   );
 }

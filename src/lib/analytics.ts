@@ -37,6 +37,11 @@ export function trackCallBooked(referrer: string) {
   track("call_booked", { page_referrer: referrer });
 }
 
+/** Fires on /thank-you-request after the booking-page contact form. */
+export function trackCallRequested() {
+  track("call_requested", { form_name: "book_call" });
+}
+
 /** Fires on /thank-you after the pilot form. */
 export function trackPilotRequested() {
   track("pilot_requested", { form_name: "free_pilot" });

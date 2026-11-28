@@ -204,6 +204,37 @@ const browser = await puppeteer.launch({
 }
 
 /* ------------------------------------------------------------------ */
+/* The booking-page contact form (28 November)                         */
+/* ------------------------------------------------------------------ */
+
+{
+  console.log("\n-- booking contact form --");
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.goto(`${BASE}/book-a-call`, { waitUntil: "networkidle0" });
+
+  await page.type("#call-firstName", "Jane");
+  await page.type("#call-workEmail", "jane@hendrickscpa.com");
+  await page.type("#call-message", "Tuesday morning or Thursday after 2pm Eastern.");
+  check(
+    "ticking the consent registers",
+    await check_box(page, "#call-consent")
+  );
+  // Clear the timing check, which discards anything submitted in under 2.5s.
+  await wait(2600);
+  await page.click('form:has(#call-consent) button[type="submit"]');
+  await page.waitForNavigation({ waitUntil: "networkidle0", timeout: 20000 }).catch(() => {});
+  await wait(400);
+  check(
+    "submitting redirects to the request thank-you",
+    page.url().includes("/thank-you-request"),
+    page.url()
+  );
+
+  await page.close();
+}
+
+/* ------------------------------------------------------------------ */
 /* The logo lockup (change order 01, CO-07 deviation)                  */
 /* ------------------------------------------------------------------ */
 

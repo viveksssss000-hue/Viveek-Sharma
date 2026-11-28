@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-updated: 2026-11-23
+updated: 2026-11-28
 status: draft
 ---
 
@@ -29,7 +29,11 @@ description of the work you would like us to do, roughly how many hours a week
 of bookkeeping you might hand over, anything else you want to tell us, and your
 consent to us replying. Only the website field and the last note are optional.
 
-The form also carries two hidden fields used only to filter automated
+**The booking request**, on the booking page. We ask for your first name,
+your work email address, your consent, and - optionally - your last name and
+a short message, such as the times that suit you.
+
+Both forms also carry two hidden fields used only to filter automated
 submissions: a field a person never sees, and the time the form was opened. They
 tell us nothing about you and are discarded rather than stored.
 

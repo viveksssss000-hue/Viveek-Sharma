@@ -64,6 +64,7 @@ const ROUTES = [
   "/terms",
   "/thank-you",
   "/thank-you-call",
+  "/thank-you-request",
 ];
 
 const WIDTHS = [360, 390, 768, 1024, 1280, 1440];

@@ -1,7 +1,7 @@
 import { Resend } from "resend";
 
 import { site } from "@/lib/site";
-import type { PilotInput } from "@/lib/validations";
+import type { CallRequestInput, PilotInput } from "@/lib/validations";
 
 /**
  * Transactional email (spec 8.4).
@@ -50,6 +50,48 @@ function row(label: string, value: string | undefined | null) {
 }
 
 const bookingLink = `${site.url}/book-a-call`;
+
+/* ------------------------------------------------------------------ */
+/* Booking-page call request (28 November)                             */
+/* ------------------------------------------------------------------ */
+
+export async function notifyCallRequest(data: CallRequestInput) {
+  const fullName = [data.firstName, data.lastName].filter(Boolean).join(" ");
+  const subject = `Call request - ${fullName} - reply with two or three times`;
+
+  if (!resend) {
+    console.info("[email] call request (Resend not configured):", subject);
+    return;
+  }
+
+  await resend.emails.send({
+    from: `tryACOwork website <${fromEmail}>`,
+    to: toEmail,
+    replyTo: data.workEmail,
+    subject,
+    html: `
+      <h2 style="font-family:Georgia,serif">Call request</h2>
+      <p style="font-family:system-ui,sans-serif;font-size:15px">
+        <strong>Nothing was sent to them automatically.</strong> Reply to this
+        email - the reply-to is already their address - with two or three
+        times for the 20-minute call. The site promises a personal reply,
+        usually within a few hours.
+      </p>
+      <table style="font-family:system-ui,sans-serif;font-size:15px;border-collapse:collapse">
+        ${row("Name", fullName)}
+        ${row("Work email", data.workEmail)}
+      </table>
+      ${
+        data.message
+          ? `<p style="font-family:system-ui,sans-serif;font-size:15px"><strong>Their message:</strong></p>
+             <p style="font-family:system-ui,sans-serif;font-size:15px;white-space:pre-wrap">${esc(
+               data.message
+             )}</p>`
+          : `<p style="font-family:system-ui,sans-serif;font-size:15px">No message - just the ask for a call.</p>`
+      }
+    `,
+  });
+}
 
 /* ------------------------------------------------------------------ */
 /* Free pilot request                                                  */

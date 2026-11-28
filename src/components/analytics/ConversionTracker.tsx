@@ -2,7 +2,11 @@
 
 import { useEffect, useRef } from "react";
 
-import { trackCallBooked, trackPilotRequested } from "@/lib/analytics";
+import {
+  trackCallBooked,
+  trackCallRequested,
+  trackPilotRequested,
+} from "@/lib/analytics";
 
 /**
  * Fires the two key conversions on the thank-you page load (spec 11.2).
@@ -20,7 +24,7 @@ import { trackCallBooked, trackPilotRequested } from "@/lib/analytics";
 export function ConversionTracker({
   event,
 }: {
-  event: "call_booked" | "pilot_requested";
+  event: "call_booked" | "pilot_requested" | "call_requested";
 }) {
   const fired = useRef(false);
 
@@ -30,6 +34,11 @@ export function ConversionTracker({
 
     if (event === "call_booked") {
       trackCallBooked(document.referrer || "direct");
+      return;
+    }
+
+    if (event === "call_requested") {
+      trackCallRequested();
       return;
     }
 

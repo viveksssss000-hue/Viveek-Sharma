@@ -81,6 +81,60 @@ export const MIN_FILL_MS = 2500;
  * clock is skewed) is treated as human. Losing a real enquiry costs more than
  * letting a spam one through.
  */
+export type CallRequestInput = {
+  firstName: string;
+  /** Optional - may be the empty string. */
+  lastName: string;
+  workEmail: string;
+  /** Optional - a couple of times that suit them, or anything else. */
+  message: string;
+  consent: true;
+  honeypot: string;
+  startedAt: number;
+};
+
+export const callRequestFieldOrder = [
+  "firstName",
+  "lastName",
+  "workEmail",
+  "message",
+  "consent",
+] as const;
+
+/** The booking-page contact form (28 November). Two required fields only:
+ *  a first name and an email to reply to. The reply with times comes from
+ *  a person, so anything missing here can be asked for by email. */
+export function validateCallRequest(
+  input: unknown
+): ValidationResult<CallRequestInput> {
+  const raw = (input ?? {}) as Record<string, unknown>;
+  const errors: Record<string, string> = {};
+
+  const firstName = text(raw.firstName);
+  if (!firstName) errors.firstName = formMessages.name.empty;
+
+  const workEmail = text(raw.workEmail);
+  if (!workEmail) errors.workEmail = formMessages.email.empty;
+  else if (!isEmail(workEmail)) errors.workEmail = formMessages.email.format;
+
+  if (raw.consent !== true) errors.consent = formMessages.consent.empty;
+
+  if (Object.keys(errors).length > 0) return { ok: false, errors };
+
+  return {
+    ok: true,
+    data: {
+      firstName,
+      lastName: text(raw.lastName) ?? "",
+      workEmail,
+      message: text(raw.message) ?? "",
+      consent: true,
+      honeypot: text(raw.honeypot) ?? "",
+      startedAt: Number(raw.startedAt) || 0,
+    },
+  };
+}
+
 export function looksAutomated(input: {
   honeypot?: unknown;
   startedAt?: unknown;

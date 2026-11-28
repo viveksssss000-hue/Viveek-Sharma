@@ -77,6 +77,12 @@ export const meta: Record<string, Meta> = {
     description: "Your request is with us. We will reply within one business day.",
     noindex: true,
   },
+  [routes.thankYouRequest]: {
+    title: "Request received | tryACOwork",
+    description:
+      "Your note is with us. A person will reply with times for the call, usually within a few hours.",
+    noindex: true,
+  },
   [routes.thankYouCall]: {
     title: "Your call is booked | tryACOwork",
     description: "Your 20-minute call is booked. Here is what happens next.",
