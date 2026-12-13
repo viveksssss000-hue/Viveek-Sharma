@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-updated: 2026-11-28
+updated: 2026-12-13
 status: draft
 ---
 
@@ -10,7 +10,7 @@ describes what actually happens rather than what a template assumes.
 
 ## Who is responsible for your information
 
-**Vision Accounting Pvt Ltd**, trading as tryACOwork, of Plot No.C, 001, Sector 16B,
+**SRS Enterprise**, trading as tryACOwork, of Plot No.C, 001, Sector 16B,
 Noida, Uttar Pradesh 201301, India, is the controller of the information
 described here.
 

@@ -1,6 +1,6 @@
 ---
 title: Terms of Service
-updated: 2026-11-22
+updated: 2026-12-13
 status: draft
 ---
 
@@ -8,7 +8,7 @@ These terms cover your use of **this website**. They are not the agreement under
 which we would do bookkeeping for your firm - that is a separate written
 contract, and nothing on this website replaces it or commits either of us to it.
 
-The website is operated by **Vision Accounting Pvt Ltd**, trading as tryACOwork, of
+The website is operated by **SRS Enterprise**, trading as tryACOwork, of
 Plot No.C, 001, Sector 16B, Noida, Uttar Pradesh 201301, India. Contact us at
 **hello@tryacowork.com**.
 
