@@ -216,7 +216,7 @@ export const notClaimed = {
     "We do not hold a SOC 2 report yet.",
     "We are not ISO 27001 certified.",
     "We have not been audited by a third party against a security framework.",
-    "We do not claim a zero-incident history stretching back a decade, because we have not been operating for a decade.",
+    "We do not claim a zero-incident history.",
   ],
   closing:
     "What we can do is show you the office on a video call, walk you through the controls above, sign your confidentiality terms, and let you set the access level yourself. If a provider’s certification is a hard requirement for your firm or your insurer, tell us on the call and we will say plainly whether we meet it.",
