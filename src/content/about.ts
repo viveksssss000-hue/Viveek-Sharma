@@ -18,9 +18,9 @@ import { site } from "@/lib/site";
 import { routes } from "@/content/global";
 
 export const header = {
-  h1: "A small firm, built for small firms.",
+  h1: "An accounting partner for US firms.",
   intro:
-    "tryACOwork exists because US accounting firms have more work than people, and because there are excellent accountants in India who want to do that work properly, for one firm, for years.",
+    "US accounting firms have more work than people. There are excellent accountants in India who want to do that work properly. We bring the two together. Firms send us the work, our team does it, and the firm keeps the final review and the client.",
 } as const;
 
 /* --- Why we started ---------------------------------------------- *
@@ -45,16 +45,12 @@ export const beliefs = {
   h2: "What we believe",
   items: [
     {
-      title: "One firm per person.",
-      body: "A bookkeeper who works for five firms belongs to none of them. Ours work for one, learn how it likes things done, and stay.",
+      title: "Your client stays your client.",
+      body: "We do the work behind your firm. We do not contact your clients unless you arrange it, and we never approach them to work with us directly.",
     },
     {
-      title: "Publish the price.",
-      body: "If we cannot say what we charge on our own website, something is wrong with the answer.",
-    },
-    {
-      title: "Show the person.",
-      body: "You are hiring a human being. You should meet them before you commit, not after.",
+      title: "Talk to the people doing the work.",
+      body: "You can speak to our team directly, every day. You do not have to go through a ticket system or a salesperson.",
     },
     {
       title: "Never take the review.",
@@ -110,7 +106,7 @@ export const founder = {
   role: site.founder.role,
 } as const;
 
-/* --- How we hire ------------------------------------------------- *
+/* --- How we build our team ------------------------------------------------- *
  * This replaced a team section of photographs and job titles, at the client's
  * request.
  *
@@ -127,14 +123,14 @@ export const founder = {
  * the copy describes the arrangement and lets the reader draw the conclusion.  */
 
 export const howWeHire = {
-  h2: "How we hire",
+  h2: "How we build our team",
   intro:
-    "The honest answer to “will the work be any good?” is not a promise, it is a hiring bar and a review step. Here is both.",
+    "Will the work be any good? A promise does not answer that. A clear standard for our people and a review step do. Here are both.",
   before: {
     h4: "Before anyone joins us",
     items: [
       "A commerce graduate - B.Com or M.Com - who has already worked on US books. We do not train people on your clients.",
-      "Interviewed in English, because they will work in English all day, every day.",
+      "Good spoken and written English, checked before they join, because they work in English all day.",
       "Background verification: identity, address, education and previous employment.",
       "Reference checks with at least one previous employer.",
       "A signed confidentiality agreement before they see anything at all.",
@@ -144,14 +140,14 @@ export const howWeHire = {
     h4: "Once they do",
     items: [
       "They are our employee, on our payroll, at a desk in our office. Not a freelancer, and never subcontracted.",
-      "They work for one firm. Not five, which is the reason offshore bookkeeping usually fails.",
+      "They follow your written process, so the work is done the way your firm likes it.",
       "A senior team lead reviews their work before it reaches you, and then you review it.",
       "Ongoing US GAAP and software training, on our time and at our cost.",
-      "We carry their salary, benefits, equipment, leave cover and replacement, so none of it lands on you.",
+      "When someone is on leave, we cover the work. You are not billed extra for it.",
     ],
   },
   closing:
-    "And then you choose. We send two or three profiles, you interview them yourself by video, and if none of them are right we go again at no cost and no obligation. You are hiring a person, so you should be the one who says yes.",
+    "And then you check it. You do the final review on everything we return, and you decide what goes to your client.",
 } as const;
 
 /* --- Being a new firm -------------------------------------------- *
@@ -178,8 +174,7 @@ export const newFirm = {
     items: [
       "You will not be client four hundred. When something goes wrong you will be talking to the people who can fix it.",
       "We have no template to protect, so the process gets built around how your firm already works rather than the other way round.",
-      "We publish our prices, our onboarding timeline and our service commitments, because we have no scale to point at instead. That transparency is not generosity, it is what we have.",
-      "One firm per bookkeeper is a promise we can still keep. It gets harder to keep the bigger a provider gets, which is why most stop keeping it.",
+      "We publish our setup timeline and our service commitments, because we have no scale to point at instead. You can hold us to them.",
     ],
   },
   costs: {
@@ -191,7 +186,7 @@ export const newFirm = {
     ],
   },
   closing:
-    "If a long client list is what you need to see before you commit, we are not there yet and we will not pretend to be. If what you need is one person doing your books properly from the first month, that we can do now.",
+    "If a long client list is what you need to see before you commit, we are not there yet and we will not pretend to be. If you need a careful team doing your clients’ books properly from the first month, we can do that now.",
   links: {
     security: { label: "what we do and do not claim", href: routes.security },
     pilot: { label: "the free 10-hour pilot", href: routes.freePilot },

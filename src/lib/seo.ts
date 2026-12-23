@@ -45,7 +45,7 @@ export function buildMetadata(path: string, overrides?: Partial<Metadata>): Meta
           url: "/opengraph-image",
           width: 1200,
           height: 630,
-          alt: "tryACOwork - bookkeeping capacity for US accounting firms.",
+          alt: "tryACOwork - outsourced accounting partner for US CPA and accounting firms.",
         },
       ],
     },

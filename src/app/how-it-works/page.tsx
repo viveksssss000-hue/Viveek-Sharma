@@ -36,7 +36,7 @@ export default function HowItWorksPage() {
     <>
       <PageHeader h1={header.h1} intro={header.intro} />
 
-      {/* 2 - The four stages, as a vertical timeline with day counts. */}
+      {/* 2 - The four steps, as a vertical timeline with day counts. */}
       <Section tone="sand">
         <ol className="relative grid gap-8 lg:gap-12">
           {/* The connecting line, decorative only, so it is hidden from
@@ -55,7 +55,7 @@ export default function HowItWorksPage() {
 
               <div className="rounded-[16px] border border-border bg-surface p-6 lg:border-0 lg:bg-transparent lg:p-0">
                 <p className="font-sans text-small font-semibold uppercase tracking-[0.08em] text-ochre-text">
-                  Stage {stage.number} · {stage.days}
+                  Step {stage.number} · {stage.days}
                 </p>
                 <h2 className="mt-2 text-h3">{stage.title}</h2>
 
@@ -156,7 +156,7 @@ export default function HowItWorksPage() {
         </p>
       </Section>
 
-      {/* 6 - The replacement guarantee. */}
+      {/* 6 - What happens when something is not right. */}
       <Section tone="sand" width="text">
         <SectionHeading title={guarantee.h2} />
         <div className="mt-6 grid gap-4">

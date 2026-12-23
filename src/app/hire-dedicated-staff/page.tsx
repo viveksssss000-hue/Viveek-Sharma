@@ -1,25 +1,29 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { ScopeBlock } from "@/components/sections/ScopeBlock";
 import { Section } from "@/components/sections/Section";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { BreadcrumbSchema, ServiceSchema } from "@/components/seo/JsonLd";
-import { ArrowRightIcon, CheckIcon } from "@/components/ui/icons";
+import { CheckIcon } from "@/components/ui/icons";
 import { routes } from "@/content/global";
-import { boundary, dedicated, header, path } from "@/content/staffing";
+import {
+  boundary,
+  dedicated,
+  guarantee,
+  header,
+  path,
+  staffingScope,
+} from "@/content/staffing";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata(routes.staffing);
 
 /**
- * The Dedicated Staffing page - the SECONDARY offer, and the page the home
- * chooser's second card routes to.
+ * The Dedicated Staff page - the SECONDARY option, reached from the footer and
+ * one line on the Home page.
  *
- * One visitor: someone who wants to run their own operation with a person of
- * their own. The services offer is deliberately absent (client decision,
- * 23 November - each path gets its own page). The person works only for the
+ * One visitor: someone who has asked for a person of their own. The person works only for the
  * client and stays on OUR payroll; every section is that sentence unpacked.
  */
 export default function StaffingPage() {
@@ -28,6 +32,7 @@ export default function StaffingPage() {
       <PageHeader
         eyebrow={header.eyebrow}
         h1={header.h1}
+        note={header.note}
         intro={header.intro}
         cta="book"
       />
@@ -70,24 +75,37 @@ export default function StaffingPage() {
             </li>
           ))}
         </ol>
-
-        <Link
-          href={path.link.href}
-          className="group mt-12 inline-flex min-h-11 items-center gap-2 text-fern underline decoration-2 underline-offset-4 hover:decoration-[3px]"
-        >
-          {path.link.label}
-          <ArrowRightIcon
-            size={18}
-            className="transition-transform duration-150 group-hover:translate-x-1"
-          />
-        </Link>
       </Section>
 
       {/* 3 - Scope: what is included, and how the figure is agreed. */}
-      <ScopeBlock page={routes.staffing} />
+      <ScopeBlock page={routes.staffing} content={staffingScope} />
 
-      {/* 4 - The boundary that protects the client's ownership of the work. */}
+      {/* 4 - The replacement guarantee and the published commitments, moved
+          here from /how-it-works because they are about one person. */}
       <Section tone="paper" width="text">
+        <h2>{guarantee.h2}</h2>
+        <div className="mt-6 grid gap-4">
+          {guarantee.paragraphs.map((paragraph) => (
+            <p key={paragraph} className="measure text-body">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+        <h3 className="mt-10 font-sans text-h4 font-semibold">
+          {guarantee.commitmentsHeading}
+        </h3>
+        <ul className="mt-6 grid gap-3">
+          {guarantee.commitments.map((item) => (
+            <li key={item} className="rv-item flex items-start gap-3">
+              <CheckIcon size={20} className="icon-draw mt-1 text-fern" />
+              <span className="text-body">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* 5 - The boundary that protects the client's ownership of the work. */}
+      <Section tone="sand" width="text">
         <h2>{boundary.h2}</h2>
         <p className="mt-6 measure text-body">{boundary.body}</p>
       </Section>

@@ -102,9 +102,9 @@ try {
   const liveNavCount = (original.match(/export const mainNav = \[[\s\S]*?\] as const;/)?.[0] ?? "").match(/\{ label:/g)?.length ?? 0;
   if (liveNavCount < 6) {
     patched = patched.replace(
-      /( *\{ label: "Resources", href: routes\.blog \},)(\r?\n\] as const;)/,
-      (_match, resourcesLine, close) =>
-        `${resourcesLine}${eol}  { label: "Audit Support", href: routes.services },${close}`
+      /( *\{ label: "About", href: routes\.about \},)(\r?\n\] as const;)/,
+      (_match, lastLine, close) =>
+        `${lastLine}${eol}  { label: "Audit Support", href: routes.services },${close}`
     );
   }
 

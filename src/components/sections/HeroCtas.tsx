@@ -12,7 +12,7 @@ import { trackCtaClick } from "@/lib/analytics";
  * The hero's two buttons (spec 7.1.2).
  *
  * MUST NOT put a form in the hero: the buttons go to /book-a-call and
- * /how-it-works. On mobile the primary action is full width, as the design
+ * /free-pilot. On mobile the primary action is full width, as the design
  * system requires for the leading action in a section.
  */
 export function HeroCtas() {
@@ -31,8 +31,14 @@ export function HeroCtas() {
         </Button>
       </Magnetic>
 
-      <Button asChild variant="secondary" full className="sm:w-auto">
-        <Link href={routes.howItWorks}>{microcopy.seeHowItWorks}</Link>
+      <Button
+        asChild
+        variant="secondary"
+        full
+        className="sm:w-auto"
+        onClick={() => trackCtaClick("pilot", "hero")}
+      >
+        <Link href={routes.freePilot}>{microcopy.startPilot}</Link>
       </Button>
     </div>
   );

@@ -28,16 +28,31 @@ import { cn } from "@/lib/utils";
  *    it. "From $X" counts as publishing it.
  */
 
+type ScopeContent = {
+  h2: string;
+  intro: string;
+  includedHeading: string;
+  included: readonly string[];
+  notIncludedHeading: string;
+  notIncluded: readonly string[];
+  buttonLabel: string;
+  /** Null leaves the Services link out. */
+  linkLabel: string | null;
+};
+
 export function ScopeBlock({
   /** Set on the Services page, where the footer and 404 links point. */
   id,
   page,
   extra,
+  content = scopeBlock,
 }: {
   id?: string;
   page: string;
   /** The Services page adds a cost-comparison note below the block. */
   extra?: ReactNode;
+  /** Partner pages use the default. Dedicated staff passes its own list. */
+  content?: ScopeContent;
 }) {
   return (
     <section
@@ -48,19 +63,19 @@ export function ScopeBlock({
 
       <ScrollReveal className="gutter mx-auto max-w-[900px]">
         <div className="text-center">
-          <h2>{scopeBlock.h2}</h2>
+          <h2>{content.h2}</h2>
           <p className="mx-auto mt-4 measure text-lead text-ink-muted">
-            {scopeBlock.intro}
+            {content.intro}
           </p>
         </div>
 
         {/* Included */}
         <div className="mt-12 rounded-[16px] border border-border bg-surface p-6 lg:p-8">
           <h3 className="font-sans text-h4 font-semibold">
-            {scopeBlock.includedHeading}
+            {content.includedHeading}
           </h3>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {scopeBlock.included.map((item) => (
+            {content.included.map((item) => (
               <li key={item} className="rv-item flex items-start gap-3">
                 <CheckIcon size={20} className="icon-draw mt-1 text-fern" />
                 <span className="text-body">{item}</span>
@@ -72,10 +87,10 @@ export function ScopeBlock({
         {/* Not included - plain text, not a card, and never hidden. */}
         <div className="mt-12">
           <h3 className="font-sans text-h4 font-semibold">
-            {scopeBlock.notIncludedHeading}
+            {content.notIncludedHeading}
           </h3>
           <ul className="mt-6 grid gap-4">
-            {scopeBlock.notIncluded.map((item) => (
+            {content.notIncluded.map((item) => (
               <li key={item} className="rv-item flex items-start gap-3">
                 <CrossIcon size={20} className="icon-draw mt-1 text-ink-muted" />
                 <span className="measure text-body text-ink-muted">{item}</span>
@@ -88,14 +103,14 @@ export function ScopeBlock({
 
         <div className="mt-12 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
           <Button asChild full className="sm:w-auto">
-            <Link href={routes.freePilot}>{scopeBlock.buttonLabel}</Link>
+            <Link href={routes.freePilot}>{content.buttonLabel}</Link>
           </Button>
-          {!id && (
+          {!id && content.linkLabel && (
             <Link
               href={routes.services}
               className="group inline-flex min-h-11 items-center gap-2 text-fern underline decoration-2 underline-offset-4 hover:decoration-[3px]"
             >
-              {scopeBlock.linkLabel}
+              {content.linkLabel}
               <ArrowRightIcon
                 size={18}
                 className="transition-transform duration-150 group-hover:translate-x-1"

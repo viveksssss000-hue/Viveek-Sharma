@@ -14,19 +14,19 @@ type Meta = { title: string; description: string; noindex?: boolean };
 
 export const meta: Record<string, Meta> = {
   [routes.home]: {
-    title: "Bookkeeping, Accounting and Dedicated Staff | tryACOwork",
+    title: "Outsourced Accounting Partner for CPA Firms | tryACOwork",
     description:
-      "Outsourced bookkeeping and accounting for US businesses and CPA firms - or hire a dedicated professional through us. Quoted in writing. Free 10-hour pilot.",
+      "Send us your clients’ bookkeeping and accounting work. Our team does it in your software and returns it for your review. Start with a free 10-hour pilot.",
   },
   [routes.services]: {
     title: "Bookkeeping and Accounting Services | tryACOwork",
     description:
-      "Bookkeeping and accounting run by our own team: reconciliations, payables, receivables, payroll support, month-end close and reporting, returned for your review.",
+      "Bookkeeping and accounting work for US CPA firms, done by our team: reconciliations, payables, receivables, month-end close and cleanups, returned for your review.",
   },
   [routes.servicesForFirms]: {
-    title: "Outsourced Bookkeeping for CPA Firms | tryACOwork",
+    title: "Outsourced Accounting for CPA Firms | tryACOwork",
     description:
-      "Reconciliations, payables, month-end close and cleanups, done by one dedicated bookkeeper inside your own systems. Scoped and quoted for your firm.",
+      "The accounting team behind your CPA firm. Send us monthly client books, busy season overflow or cleanups. We work in your software and you stay in charge.",
   },
   [routes.staffing]: {
     title: "Hire Dedicated Accounting Staff | tryACOwork",
@@ -34,9 +34,9 @@ export const meta: Record<string, Meta> = {
       "An experienced accounting professional who works only for you, on our payroll - your software, your hours, with equipment, cover and a free replacement included.",
   },
   [routes.howItWorks]: {
-    title: "How It Works: Hiring an Offshore Bookkeeper",
+    title: "How Our Partnership Works | tryACOwork",
     description:
-      "From first call to live work in about two weeks. See the day-by-day onboarding, the service commitments and the replacement guarantee.",
+      "From first call to finished work in about two weeks. See the four steps, how much of your time we need, and what we commit to in writing.",
   },
   [routes.security]: {
     title: "Is Offshore Bookkeeping Safe? Our Security Controls",
@@ -44,9 +44,9 @@ export const meta: Record<string, Meta> = {
       "How we protect your clients’ data: your systems only, named accounts, no downloads, signed confidentiality terms. Plus engagement letter wording.",
   },
   [routes.about]: {
-    title: "About tryACOwork | Bookkeeping for US Firms",
+    title: "About tryACOwork | Accounting Partner for US Firms",
     description:
-      "A small firm built for small firms. Why we do bookkeeping only, why we publish our prices, and where we are based.",
+      "An outsourced accounting partner for US CPA and accounting firms. Who runs it, what we believe, how we build our team and where we are based.",
   },
   [routes.freePilot]: {
     title: "Free 10-Hour Bookkeeping Pilot for CPA Firms",
@@ -56,7 +56,7 @@ export const meta: Record<string, Meta> = {
   [routes.bookACall]: {
     title: "Book a 20-Minute Call | tryACOwork",
     description:
-      "A short video call about your firm, your software and what one dedicated bookkeeper would cost. Honest answer either way.",
+      "A short video call about your firm, your software and the work you want to send us. An honest answer either way, and a quote in writing.",
   },
   [routes.blog]: {
     title: "Resources for Accounting Firm Owners | tryACOwork",
@@ -116,11 +116,11 @@ assertUniqueMeta();
 /** Primary keyword per page (spec 10.1). One page per phrase - never target
  *  the same phrase twice or the two pages compete with each other. */
 export const keywords: Record<string, string> = {
-  [routes.home]: "outsourced bookkeeping and accounting services",
-  [routes.services]: "bookkeeping and accounting services for businesses",
-  [routes.servicesForFirms]: "outsourced bookkeeping for CPA firms",
+  [routes.home]: "outsourced accounting partner for CPA firms",
+  [routes.services]: "bookkeeping and accounting services",
+  [routes.servicesForFirms]: "outsourced accounting for CPA firms",
   [routes.staffing]: "hire dedicated offshore accounting staff",
-  [routes.howItWorks]: "how offshore bookkeeping works for accounting firms",
+  [routes.howItWorks]: "how outsourced accounting works for CPA firms",
   [routes.security]: "is offshore bookkeeping safe for CPA firms",
   [routes.about]: "about tryACOwork",
   [routes.freePilot]: "free bookkeeping pilot for CPA firms",

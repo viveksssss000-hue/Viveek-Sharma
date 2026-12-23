@@ -33,9 +33,9 @@ export const header = {
 export const corePrinciple = {
   h2: "Your clients’ data stays in your systems.",
   paragraphs: [
-    "This is the design decision everything else follows from. Your bookkeeper does not receive files to work on. They log into your accounting software, your document portal and your email system with their own named account, which you create and you can switch off in one click.",
+    "This is the design decision everything else follows from. Our team does not receive files to work on. They log into your accounting software and your document portal. Each person has their own named account, which you create and you can switch off in one click.",
     "We do not host your clients’ data. We do not keep a copy of it. We do not have an administrator account on your systems. Nothing sits on our servers, because there is nothing for our servers to hold.",
-    "The practical consequence: if you ended the arrangement this afternoon, you would remove one user account and the data would never have moved.",
+    "The practical consequence: if you ended the arrangement this afternoon, you would remove our user accounts and the data would never have moved.",
   ],
 } as const;
 
@@ -44,7 +44,7 @@ export const corePrinciple = {
 export const people = {
   h2: "The people.",
   items: [
-    "Background verification before hire: identity, address, education and previous employment.",
+    "Background verification before anyone joins: identity, address, education and previous employment.",
     "Reference checks with at least one previous employer.",
     "A signed confidentiality and non-disclosure agreement, on joining, that covers your firm and your clients by name once you are a client.",
     "Annual security and confidentiality training, with a written test they must pass.",
@@ -99,7 +99,7 @@ export const contracts = {
     },
     {
       h4: "A confidentiality agreement covering your clients",
-      body: "Your bookkeeper and their team lead are individually bound in respect of your firm and your clients, not just in respect of us.",
+      body: "Everyone who works on your clients, and their team lead, is individually bound in respect of your firm and your clients, not just in respect of us.",
     },
     {
       h4: "A data processing agreement, if you want one",
@@ -172,7 +172,7 @@ export const obligations = {
     {
       h4: "What never transfers",
       // CO-08 appends the final sentence.
-      body: "Responsibility for the work your firm issues stays with your firm. No provider can take it on, and any provider who implies otherwise is telling you something that is not true. Your bookkeeper prepares; you review, you decide, you sign. It is also why we publish a list of the things we will not do, on the Services page. If a piece of work would need us to reach a conclusion rather than prepare the file behind it, we will say so and decline it.",
+      body: "Responsibility for the work your firm issues stays with your firm. No provider can take it on, and any provider who implies otherwise is telling you something that is not true. Our team prepares; you review, you decide, you sign. It is also why we publish a list of the things we will not do, on our page for CPA firms. If a piece of work would need us to reach a conclusion rather than prepare the file behind it, we will say so and decline it.",
     },
     {
       // CO-08: new block C2, between "what never transfers" and the wording.

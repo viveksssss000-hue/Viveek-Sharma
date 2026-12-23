@@ -1,81 +1,37 @@
 /**
- * Home page copy (spec 7.1). Eleven sections in build order.
+ * Home page copy.
  *
- * The page's job: in under 90 seconds of scanning, convince a sceptical US firm
- * owner that this is a specialist she can trust, show her the price, and get
- * her to book a call.
+ * Main reader: the owner or partner of a US CPA or accounting firm. The page
+ * says one thing: we are the firm's outsourced accounting partner. The firm
+ * sends the work, our team does it, our team lead reviews it, and the firm
+ * does the final review and keeps the client relationship.
  *
- * Two sections are gated behind a "confirmed" flag because the specification
- * forbids shipping invented people (7.1.6) or written testimonials (3.7):
- * `staffProfilesConfirmed` and `testimonials`. Both default to the honest
- * fallback until the client supplies real material.
+ * Dedicated staff is a secondary option. It gets one line near the bottom of
+ * this page and nothing else.
+ *
+ * Two sections are gated behind a "confirmed" flag because the site must never
+ * ship invented people or invented testimonials: `staffProfilesConfirmed` and
+ * `testimonials`. Both default to the honest fallback until the client
+ * supplies real material.
  */
 
 import { site, terms } from "@/lib/site";
 import { staffSettings, testimonialSettings } from "@/lib/settings";
 import { routes } from "@/content/global";
 
-/* --- The chooser (client decision, 23 November) --------------------- *
- * One question, two paths, so the right visitor lands on the right page
- * instead of both offers pitching at everyone. Services is the primary
- * offer and carries the primary button; staffing is secondary.           */
-
-export const pathChooser = {
-  eyebrow: "Two ways to work with us",
-  h2: "What are you looking for?",
-  intro:
-    "Two different needs, two different paths. Pick the one that sounds like you, and the right page takes it from there.",
-  cards: [
-    {
-      eyebrow: "Our professional services",
-      title: "You want the books handled for you.",
-      body: "Hand us the bookkeeping and accounting. Our own team runs it, month after month, and returns everything for your review.",
-      points: [
-        "Reconciliations, payables, receivables and payroll support",
-        "Month-end close, reporting and cleanups",
-        "Scoped and quoted in writing after one short call",
-      ],
-      ctaLabel: "See our services",
-      href: routes.services,
-      primary: true,
-    },
-    {
-      eyebrow: "Experienced staff",
-      title: "You want a dedicated person of your own.",
-      body: "We place an experienced accounting professional who works only for you - your software, your process, your direction - while staying on our payroll.",
-      points: [
-        "You interview the person and you choose",
-        "Salary, equipment, office and cover handled by us",
-        "A free replacement if the fit is wrong",
-      ],
-      ctaLabel: "See dedicated staffing",
-      href: routes.staffing,
-      primary: false,
-    },
-  ],
-} as const;
-
-/* --- Section 1: Hero (7.1.2) --------------------------------------- */
+/* --- Section 1: Hero ------------------------------------------------ */
 
 export const hero = {
-  eyebrow: "For US businesses and CPA firms",
+  eyebrow: "For US CPA and accounting firms",
   /** Rendered as two sentences; the second carries the marker highlight. */
-  h1Lead: "Your accounting team.",
-  h1Accent: "Without the overhead.",
-  /** Sits directly under the H1. The H1 is kept to two lines on desktop
-   *  (spec 4.2.2), so the fuller sentence lives here instead. */
-  lead: "Your outsourced accounting team, without the overhead of building one.",
-  intro:
-    "tryACOwork runs bookkeeping and accounting for US businesses and CPA firms through our own team - reconciliations, payables, receivables, payroll support, month-end close and reporting. If you would rather run your own operation, we also place experienced offshore accounting professionals with you on a dedicated basis: they work only for you, and stay on our payroll.",
-  reassurance: {
-    before: "No commitment. Start with a ",
-    linkLabel: "free 10-hour pilot",
-    linkHref: routes.freePilot,
-    after: " on real work.",
-  },
+  h1Lead: "Your outsourced accounting partner.",
+  h1Accent: "You send the work, we get it done.",
+  /** Sits directly under the H1. */
+  lead: "We do bookkeeping and accounting work for US CPA firms, inside your software. You review it and keep the client relationship.",
+  reassurance: "The pilot is real work on your real clients. No card and no commitment.",
   image: {
-    /** Null until a real photograph is uploaded through /admin. Spec 4.5
-     *  prohibits stock photography, so there is no stand-in to fall back to. */
+    /** Null until a real photograph is uploaded through /admin. Stock
+     *  photography is not allowed, so there is no stand-in to fall back to. */
     src: site.heroImage,
     alt: "Two tryACOwork bookkeepers reviewing a bank reconciliation together at their desk in India.",
     width: 1600,
@@ -85,9 +41,39 @@ export const hero = {
   },
 } as const;
 
-/* --- Section 2: The problem, in her words (7.1.3) ------------------ *
- * The three statistics are verified (Appendix B) and their attributions
- * MUST stay on the page. An unattributed statistic is worse than none.  */
+/* --- Section 1b: How the partnership works -------------------------- */
+
+export const partnership = {
+  eyebrow: "Send us the work",
+  h2: "How the partnership works",
+  intro:
+    "You stay in charge of your clients. We take the bookkeeping and accounting work off your firm’s plate.",
+  steps: [
+    {
+      title: "You send the work.",
+      body: "Send us your clients’ monthly books, overflow work or cleanups. You choose which clients and which tasks.",
+      icon: "clipboard",
+    },
+    {
+      title: "Our team does it and our team lead reviews it.",
+      body: "We work inside your software and follow your process. Our team lead checks the work before it comes back to you.",
+      icon: "shield",
+    },
+    {
+      title: "You review it and deliver it to your client.",
+      body: "The final review and sign-off stay with your firm. So does the client relationship.",
+      icon: "check",
+    },
+  ],
+  link: {
+    label: "See the work CPA firms can send us",
+    href: routes.servicesForFirms,
+  },
+} as const;
+
+/* --- Section 2: The problem, in the owner's words ------------------- *
+ * The three statistics are verified and their attributions MUST stay on the
+ * page. An unattributed statistic is worse than none.                    */
 
 export const problem = {
   h2: "You do not have a work problem. You have a people problem.",
@@ -95,11 +81,11 @@ export const problem = {
   columns: [
     {
       quote: "“I am turning away good clients.”",
-      body: "Not because the work is not profitable, but because there is nobody to do it. Growth stopped being a marketing problem and became a staffing one.",
+      body: "The work is profitable. There is just nobody free to do it.",
       sources: [],
     },
     {
-      quote: "“I cannot hire, and when I do, they leave.”",
+      quote: "“I cannot find good staff, and when I do, they leave.”",
       body: "More than 300,000 US accountants and auditors left their jobs in two years, a 17 percent decline. Finding qualified staff is the number one issue reported by CPA firms of almost every size.",
       sources: [
         "Wall Street Journal, December 2022",
@@ -108,91 +94,85 @@ export const problem = {
     },
     {
       quote: "“January to April is breaking my team.”",
-      body: "The bookkeeping backlog does not pause for tax season. It just piles up behind it, and the review work lands on you at 10pm.",
+      body: "The bookkeeping backlog does not stop for tax season. It piles up behind it, and the review work lands on you at 10pm.",
       sources: [],
     },
   ],
   closing: {
-    body: "You already know offshoring is the answer that most firms are landing on - about a quarter of firms already do it, and another 12 percent plan to start. The question is who you would trust with it.",
+    body: "Many firms already send work offshore. About a quarter of firms do it today, and another 12 percent plan to start. The question is who you would trust with it.",
     source:
       "AICPA 2023 National MAP Survey, cited in Journal of Accountancy, November 2024",
   },
 } as const;
 
-/* --- Section 3: How it works, in three steps (7.1.4) --------------- */
+/* --- Section 3: Getting started ------------------------------------- */
 
 export const threeSteps = {
-  h2: "Three steps, whichever path you choose.",
+  h2: "Getting started takes three steps.",
   steps: [
     {
       title: "Tell us what you need",
-      body: "A 20-minute call about your books, your software and what you want off your plate. We will tell you honestly which path fits - our services, or a dedicated hire - and what it would involve.",
+      body: "A 20-minute call about your clients, your software and the work you want to send. We will tell you honestly if we are the right fit.",
       icon: "search",
     },
     {
       title: "We put it in writing",
-      body: "For services: a written scope and quote covering exactly what we will run each month. For a dedicated hire: two or three candidate profiles with real work samples - you interview them yourself, by video, and you choose.",
+      body: "You get a written scope and quote. It says what we will do, what it costs and where our work stops.",
       icon: "clipboard",
     },
     {
-      title: "You start, and you review",
-      body: "Services begin with the same named people on your books every month. A dedicated hire starts with a practice week on sample files that you do not pay for. Either way, the work comes back to you - review and sign-off stay with you, always.",
+      title: "We start with a few clients",
+      body: "Our team does the work and our team lead reviews it. You approve it, and then we add more clients.",
       icon: "check",
     },
   ],
   link: {
-    label: "See the dedicated-hire timeline, day by day",
+    label: "See how our partnership works, step by step",
     href: routes.howItWorks,
   },
 } as const;
 
-/* --- Section 5: Meet the kind of bookkeeper you would hire (7.1.6) - *
+/* --- Section 5: The people behind the work -------------------------- *
  * MUST NOT ship fictional people. While `staffProfilesConfirmed` is false
- * the page renders `hiringStandard` instead - a single honest card about
- * the standard, exactly as the specification instructs.                */
+ * the page renders `standard` instead: one honest card about the standard
+ * our team meets.                                                       */
 
 export const staffProfilesConfirmed = staffSettings.confirmed;
 
 export const staff = {
-  h2: "These are the people. Not a pool, not a queue.",
-  /**
-   * Used while `staffProfilesConfirmed` is false. "These are the people"
-   * followed by no people reads as a broken promise, so the fallback state uses
-   * the second half of the same line, which stands on its own.
-   */
-  h2Fallback: "Not a pool, not a queue.",
+  h2: "The team behind your work.",
+  /** Used while `staffProfilesConfirmed` is true. */
   intro:
-    "Every bookkeeper on our team is a commerce graduate who has worked on US books before joining us. They are our employees, on our payroll, in our office. Here are three of them. When you book a call, we will send you real profiles of the people who could work for your firm, with work samples, before you commit to anything.",
+    "Everyone on our team is a commerce graduate who worked on US books before joining us. They are our employees, on our payroll, in our office. Here are some of them.",
+  /** Used while there are no confirmed profiles to show. */
+  introFallback:
+    "The work is done by our own employees in our own office. We do not pass it to freelancers or to another company.",
   buttonLabel: "Start with a free 10-hour pilot",
 
   /**
-   * Real team members only, supplied through /admin. The specification's three
-   * example profiles are deliberately NOT seeded here: an example person in a
-   * data file is one careless flag away from being published, and publishing
-   * invented people would destroy the exact trust this section exists to
-   * create (spec 7.1.6). The field shape is documented in the CMS instead.
+   * Real team members only, supplied through /admin. Example profiles are
+   * deliberately NOT seeded here: an example person in a data file is one
+   * careless flag away from being published.
    */
   profiles: staffSettings.profiles,
 
   /** Shown until real profiles exist. Describes the standard, invents nobody. */
-  hiringStandard: {
-    h4: "The standard every bookkeeper on our team meets",
+  standard: {
+    h4: "The standard everyone on our team meets",
     points: [
-      "A commerce graduate - B.Com or M.Com - who has worked on US books before joining us.",
+      "A commerce graduate, B.Com or M.Com, who worked on US books before joining us.",
       "Our own employee, on our payroll, in our office. Not a freelancer and not a subcontractor.",
-      "Working under a senior team lead who reviews the work before it reaches you.",
-      "Certified in the software your clients use, or trained on it during onboarding at no charge.",
+      "Works under a senior team lead who reviews the work before it reaches you.",
+      "Certified in the software your clients use, or trained on it during setup at no charge.",
       "Bound by a signed confidentiality agreement covering your firm and your clients.",
     ],
-    closing:
-      "When you book a call, we will send you real profiles of the people who could work for your firm - name, experience, certifications, a work sample and a short video introduction - before you commit to anything.",
   },
 } as const;
 
-/* --- Section 6: What the bookkeeper actually does (7.1.7) ---------- */
+/* --- Section 6: The work we do -------------------------------------- */
 
 export const dayOneWork = {
-  h2: "The work you can hand over on day one.",
+  h2: "The work you can send us.",
   columns: [
     [
       "Bank and credit card reconciliations",
@@ -212,28 +192,27 @@ export const dayOneWork = {
   ],
   /** [CONFIRM] Delete any package the team has not actually worked in. */
   closing:
-    "Software our team works in: QuickBooks Online, QuickBooks Desktop, Xero, Sage Intacct, NetSuite, Bill.com, Dext, Hubdoc, Gusto, ADP, Paychex. If you use something else, we will learn it during onboarding at no charge.",
+    "Software our team works in: QuickBooks Online, QuickBooks Desktop, Xero, Sage Intacct, NetSuite, Bill.com, Dext, Hubdoc, Gusto, ADP, Paychex. If you use something else, we will learn it during setup at no charge.",
 } as const;
 
-/* --- Section 7: Security, in plain English (7.1.8) ----------------- *
- * The one dark band on the page. No certification badges anywhere - see
- * spec 3.7. Every clause in column 2 is a factual claim that must be
- * verified before launch or deleted.                                   */
+/* --- Section 7: Security, in plain English -------------------------- *
+ * The one dark band on the page. No certification badges anywhere. Every
+ * clause in column 2 is a factual claim that must be true or deleted.    */
 
 export const securityBand = {
   h2: "Your clients’ data never leaves your systems.",
   columns: [
     {
       h4: "We work inside your software",
-      body: "Your bookkeeper logs into your QuickBooks, your Xero, your document portal, with their own named account and their own credentials. Nothing is copied to our servers.",
+      body: "Our team logs into your QuickBooks, your Xero and your document portal. Each person has their own named account and their own credentials. Nothing is copied to our servers.",
     },
     {
       h4: "Nothing is downloaded, nothing is carried out",
       body: "Work happens on company machines in a locked office. USB ports are disabled, local downloads are blocked, personal phones stay out of the work area, and access is logged.",
     },
     {
-      h4: "Every person is checked and bound",
-      body: "Background and reference checks before hire, a signed confidentiality agreement covering your firm and your clients, annual security training, and access only to the clients you assign.",
+      h4: "Everyone is checked and bound",
+      body: "Background and reference checks before anyone joins, a signed confidentiality agreement covering your firm and your clients, annual security training, and access only to the clients you assign.",
     },
   ],
   link: {
@@ -243,10 +222,10 @@ export const securityBand = {
   },
 } as const;
 
-/* --- Section 9: Testimonials (7.1.10) ---------------------------- *
+/* --- Section 9: Testimonials ---------------------------------------- *
  * CLIENT TO SUPPLY. Only real, attributed quotes with written permission
- * may appear (spec 3.7). While this array is empty the whole section is
- * omitted from the page rather than filled with a placeholder.          */
+ * may appear. While this array is empty the whole section is omitted from
+ * the page rather than filled with a placeholder.                        */
 
 export type Testimonial = {
   quote: string;
@@ -264,56 +243,66 @@ export const testimonials: Testimonial[] = testimonialSettings.map((entry) => ({
   photo: entry.photo?.trim() ? entry.photo : null,
 }));
 
-/* --- Section 10: FAQ (7.1.11) ------------------------------------ *
- * These ten questions are the objections that stop a booking. Phrased the
- * way people search, because this block carries FAQPage structured data. */
+/* --- Section 10: FAQ ------------------------------------------------- *
+ * The objections that stop a booking. Phrased the way people search, because
+ * this block carries FAQPage structured data.                             */
 
 export const faqHeading = "The questions everyone asks.";
 
 export const faqs = [
   {
-    q: "How is this different from just hiring a freelancer?",
-    a: "A freelancer works for several firms and disappears when a better offer arrives. Your tryACOwork bookkeeper is our full-time employee, works only for your firm, sits in our office under a team lead who checks their work, and is covered by our confidentiality agreements and our replacement guarantee. If they are unwell or on leave, we cover the work.",
+    q: "How is this different from using a freelancer?",
+    a: "A freelancer works alone. With us, a team does the work and a team lead checks it before it reaches you. Our people are full-time employees in our own office, and they are covered by our confidentiality agreements. If someone is unwell or on leave, we cover the work.",
   },
   {
-    q: "What if the person is not right for us?",
-    a: "Tell us and we replace them, at no cost, and we do not charge you for the ramp-up time on the replacement. That is why the process starts with you interviewing candidates yourself, and with a free 10-hour pilot on real work.",
+    q: "What if we are not happy with the work?",
+    a: `Tell us and we will correct it. You can also ask us to change who works on your clients, at no cost. If it is still not right, you can stop with ${terms.noticeDays} days notice. The free 10-hour pilot lets you see our work before you commit to anything.`,
   },
   {
     q: "Do I have to tell my clients?",
-    a: "For bookkeeping work, the AICPA Code of Professional Conduct expects you to inform clients that a third-party service provider may be used, and to take reasonable steps to protect their confidential information. Most firms handle this with a single sentence in their engagement letter. We give you suggested wording on our security page, and your bookkeeper is bound by a confidentiality agreement that covers your clients directly. Note that tax return preparation has stricter rules: the regulations under IRC Section 7216 require signed client consent, in IRS-prescribed wording for individual Form 1040 returns, before tax return information goes to a preparer outside the United States - we do not prepare tax returns, so that rule does not apply to our bookkeeping work. Please confirm your own position with your professional adviser.",
+    a: "For bookkeeping work, the AICPA Code of Professional Conduct expects you to inform clients that a third-party service provider may be used, and to take reasonable steps to protect their confidential information. Most firms handle this with a single sentence in their engagement letter. We give you suggested wording on our security page, and our team is bound by confidentiality agreements that cover your clients directly. Note that tax return preparation has stricter rules: the regulations under IRC Section 7216 require signed client consent, in IRS-prescribed wording for individual Form 1040 returns, before tax return information goes to a preparer outside the United States - we do not prepare tax returns, so that rule does not apply to our bookkeeping work. Please confirm your own position with your professional adviser.",
   },
   {
-    q: "What hours will they work?",
-    a: `You choose. The standard arrangement is an early Indian shift that overlaps your morning, roughly 7:00am to 11:00am Eastern, so you can talk to them at the start of your day and find the work finished when you arrive the next morning. Full US-hours coverage is available, and is quoted separately because it is a night shift in India.`,
+    q: "Will you contact our clients?",
+    a: "No, unless you ask us to and arrange it with them first. The client relationship is yours. We will never approach your clients to work with us directly.",
   },
   {
-    q: "How good is their English?",
-    a: "Every person on our team is interviewed in English and works in English all day. You will judge for yourself - you interview the candidate by video before you hire them, and the pilot gives you two weeks of real written communication to assess.",
+    q: "What hours does your team work?",
+    a: "The standard arrangement is an early Indian shift that overlaps your morning, roughly 7:00am to 11:00am Eastern. You can talk to us at the start of your day and find finished work the next morning. Full US-hours coverage is available. It is quoted separately because it is a night shift in India.",
+  },
+  {
+    q: "How good is your team’s English?",
+    a: "Our team works in English all day, and we check every person’s English before they join. The pilot gives you two weeks of real written communication, so you can judge for yourself.",
   },
   {
     q: "Who reviews the work?",
-    a: "Two people. A senior team lead on our side checks the work before it reaches you, and then you review and sign off. The professional responsibility for the work your firm issues stays with your firm - we will never suggest otherwise, and any provider who does is telling you something that is not true.",
+    a: "Two people. A senior team lead on our side checks the work before it reaches you, and then you review and sign off. The professional responsibility for the work your firm issues stays with your firm. Any provider who tells you something different is telling you something that is not true.",
   },
   {
     q: "What is the minimum commitment?",
-    a: `One month, and ${terms.noticeDays} days notice to stop. There is no annual contract, no setup fee and no recruitment fee.`,
+    a: `One month, and ${terms.noticeDays} days notice to stop. There is no annual contract, no setup fee and no exit fee.`,
   },
   {
-    q: "How long until someone is actually working?",
-    a: "Usually 10 to 14 calendar days from the first call: two to three days to shortlist, your interviews, then a week of setup and practice on sample files that you do not pay for.",
+    q: "How soon can you start?",
+    a: "Usually 10 to 14 calendar days from the first call. In that time we agree the scope in writing, set up software access and write down your process with you.",
   },
   {
     q: "Where exactly are you based?",
     a: `${site.officeCity}, India, in our own access-controlled office. We are happy to walk you through it on video, and you are welcome to visit.`,
   },
   {
-    // Replaced by CO-17. The question stays phrased the way people search -
-    // "do you do tax returns" is a real query - which is the whole reason this
-    // block carries structured data. Do not lengthen it. The phrase "audit
-    // support" MUST NOT appear here, in the structured data generated from it,
-    // or in any anchor derived from it.
+    // The question stays phrased the way people search. Do not lengthen it.
+    // The phrase "audit support" MUST NOT appear here or in the structured
+    // data generated from it.
     q: "Do you do tax returns?",
-    a: "No. We do not prepare or review tax returns of any kind. We will not sign off on anything either, or reach an accounting conclusion on your behalf - that is your firm’s work and it stays there. The full list of what we do not do is on our services page, and being clear about the edges is part of being good at the middle.",
+    a: "No. We do not prepare or review tax returns of any kind. We also do not sign off on anything or reach an accounting conclusion for you. That is your firm’s work and it stays there. The full list of what we do not do is on our page for CPA firms.",
   },
 ] as const;
+
+/* --- The one line about dedicated staff ------------------------------ */
+
+export const dedicatedLine = {
+  text: "Need someone who works only for your firm?",
+  linkLabel: "We can arrange that too.",
+  href: routes.staffing,
+} as const;

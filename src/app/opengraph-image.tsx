@@ -8,7 +8,7 @@ import path from "node:path";
  *
  * MUST NOT be the logo on a white square, which looks unfinished when shared.
  * So this is a designed card in the brand's own ink and ochre, carrying the
- * tagline and the two offers - prices are no longer published.
+ * main message - prices are not published.
  *
  * Fonts are read from disk at build time rather than fetched, so image
  * generation does not depend on a network call and the Content-Security-Policy
@@ -19,7 +19,7 @@ import path from "node:path";
  */
 
 export const alt =
-  "tryACOwork - bookkeeping capacity for US accounting firms. From $1,600 a month, everything included.";
+  "tryACOwork - outsourced accounting partner for US CPA and accounting firms.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,7 +39,7 @@ export default async function OpengraphImage() {
   // One string, not an interpolated fragment: satori treats each text run as a
   // separate child node and rejects a div with several children unless it is
   // explicitly a flex container.
-  const strapline = "Professional Services · Dedicated Staffing";
+  const strapline = "You send the work, we get it done.";
 
   return new ImageResponse(
     (
@@ -108,7 +108,7 @@ export default async function OpengraphImage() {
               maxWidth: "900px",
             }}
           >
-            Your accounting team. Without the overhead.
+            Your outsourced accounting partner.
           </div>
 
           <div
@@ -136,7 +136,7 @@ export default async function OpengraphImage() {
             color: stone,
           }}
         >
-          <span>Dedicated bookkeepers in India, working only for your firm</span>
+          <span>For US CPA and accounting firms</span>
           <span style={{ color: paper }}>tryacowork.com</span>
         </div>
       </div>

@@ -11,6 +11,7 @@ import { routes } from "@/content/global";
 import {
   boundariesNote,
   engagement,
+  forBusinesses,
   forFirms,
   header,
   whatWeRun,
@@ -20,13 +21,11 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata(routes.services);
 
 /**
- * The Professional Services page - the PRIMARY offer, and the page the home
- * chooser's first card routes to.
+ * The Services page: everything our team does, written for CPA firms first.
  *
- * It speaks to one visitor: someone who wants the books run FOR them. The
- * staffing offer is deliberately absent (client decision, 23 November - each
- * path gets its own page). CPA firms get one cross-link to their dedicated
- * page, because a practice has concerns a business does not.
+ * Firms get a cross-link to their own, more detailed page. A business that is
+ * not an accounting firm gets one short section. Dedicated staff is not
+ * pitched here.
  */
 export default function ServicesPage() {
   return (
@@ -95,8 +94,7 @@ export default function ServicesPage() {
         <p className="mt-6 measure text-body">{boundariesNote.body}</p>
       </Section>
 
-      {/* 5 - The one audience fork this page allows: CPA firms have concerns
-          a business does not, and they get their own page for it. */}
+      {/* 5 - The cross-link to the main sales page. */}
       <Section tone="sand" width="text">
         <h2>{forFirms.h2}</h2>
         <p className="mt-4 measure text-body text-ink-muted">{forFirms.body}</p>
@@ -112,12 +110,30 @@ export default function ServicesPage() {
         </Link>
       </Section>
 
+      {/* 6 - The one short section for a business. */}
+      <Section tone="paper" width="text">
+        <h2>{forBusinesses.h2}</h2>
+        <p className="mt-4 measure text-body text-ink-muted">
+          {forBusinesses.body}
+        </p>
+        <Link
+          href={forBusinesses.link.href}
+          className="group mt-6 inline-flex min-h-11 items-center gap-2 text-fern underline decoration-2 underline-offset-4 hover:decoration-[3px]"
+        >
+          {forBusinesses.link.label}
+          <ArrowRightIcon
+            size={18}
+            className="transition-transform duration-150 group-hover:translate-x-1"
+          />
+        </Link>
+      </Section>
+
       <ClosingCTA />
 
       <ServiceSchema
         name="Outsourced bookkeeping and accounting services"
         serviceType="Accounting"
-        description="Bookkeeping and accounting run by our own team for US businesses and CPA firms: reconciliations, payables, receivables, payroll support, month-end close and reporting, returned for the client's review."
+        description="Bookkeeping and accounting work for US CPA and accounting firms, done by our team: reconciliations, payables, receivables, payroll entries, month-end close and reporting, returned for the firm's review."
         path={routes.services}
       />
       <BreadcrumbSchema

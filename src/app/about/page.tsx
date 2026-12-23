@@ -99,7 +99,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* How we hire. This replaced a team section of photographs and job
+      {/* How we build our team. This replaced a team section of photographs and job
           titles at the client's request - see the note in content/about.ts for
           why it is the better use of the space. */}
       <Section tone="sand">

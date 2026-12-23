@@ -119,7 +119,7 @@ export function MobileNav({ currentPath }: { currentPath: string }) {
             {links.map((item, index) => {
               const current =
                 currentPath === item.href ||
-                (item.href === routes.blog && currentPath.startsWith("/blog"));
+                ((item.href as string) === routes.blog && currentPath.startsWith("/blog"));
               return (
                 <li key={item.href}>
                   <Link

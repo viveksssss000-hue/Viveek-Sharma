@@ -203,10 +203,10 @@ export default async function ArticlePage({ params }: Params) {
               ))}
               <li>
                 <Link
-                  href={routes.services}
+                  href={routes.servicesForFirms}
                   className="group inline-flex min-h-11 items-center gap-2 text-fern underline decoration-2 underline-offset-4 hover:decoration-[3px]"
                 >
-                  See how our dedicated bookkeeping works
+                  See the work CPA firms can send us
                   <ArrowRightIcon
                     size={18}
                     className="transition-transform duration-150 group-hover:translate-x-1"

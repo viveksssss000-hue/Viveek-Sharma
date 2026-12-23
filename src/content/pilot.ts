@@ -21,7 +21,7 @@ export const header = {
 export const whatItIs = {
   h2: "What the pilot is",
   items: [
-    "10 hours of work from one of our bookkeepers, at no charge.",
+    "10 hours of work from our team, at no charge.",
     "On your real clients, in your real software, using your real process.",
     "Spread over two weeks, or faster if you need it faster.",
     "Reviewed by a senior team lead before it reaches you, exactly as it would be if you were a client.",
@@ -34,7 +34,7 @@ export const twoWeeks = {
   weeks: [
     {
       label: "Week 1",
-      body: "Days 1 to 2: a 20-minute call to agree the scope, then you create a named user account for your bookkeeper at whatever access level you choose. Days 3 to 7: the work starts. You get a short end-of-day note each day.",
+      body: "Days 1 to 2: a 20-minute call to agree the scope, then you create a named user account for each person on our team who will do the work, at whatever access level you choose. Days 3 to 7: the work starts. You get a short end-of-day note each day.",
     },
     {
       label: "Week 2",
@@ -66,7 +66,7 @@ export const limits = {
   h2: "The honest limits",
   items: [
     "One pilot per client.",
-    "Bookkeeping work only - it is the only thing we do.",
+    "Bookkeeping work only.",
     ...(pilotSettings.monthlyLimitLine ? [pilotSettings.monthlyLimitLine] : []),
   ],
 } as const;
@@ -163,7 +163,7 @@ export const usStates = [
 export const bookACall = {
   h1: "Book a 20-minute call.",
   intro:
-    "A short video call with a real person. We will ask about your firm, your software and the work you would hand over, then tell you honestly whether we are a fit, what it would cost, and how many of your clients one bookkeeper could carry.",
+    "A short video call with a real person. We will ask about your firm, your software and the work you want to send us. Then we will tell you honestly if we are a fit and how we would price the work.",
   points: [
     "20 minutes, on video. No slide deck.",
     "You will speak to someone who can answer technical questions, not a salesperson reading a script.",
@@ -190,7 +190,7 @@ export const blogIndex = {
     "The first articles are being written. In the meantime, the fastest way to get a question answered is a 20-minute call.",
   articleCta: {
     heading: "Wondering what this would cost your firm?",
-    body: "We publish our prices, and we will tell you on a 20-minute call how many of your clients one bookkeeper could carry.",
+    body: "Tell us about your clients and the work on a 20-minute call. We will send you a quote in writing.",
     buttonLabel: "Book a 20-minute call",
   },
 } as const;

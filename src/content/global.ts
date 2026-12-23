@@ -19,12 +19,12 @@ import { site, terms } from "@/lib/site";
 
 export const routes = {
   home: "/",
-  /** The PRIMARY offer: bookkeeping and accounting run by our team. */
+  /** Everything our team does. Written for CPA firms first. */
   services: "/bookkeeping-and-accounting-services",
-  /** The firm-specific services page. The long URL is the SEO asset the old
+  /** The MAIN sales page, for CPA and accounting firms. The long URL is the SEO asset the old
    *  site built - it must never be renamed or redirected away. */
   servicesForFirms: "/bookkeeping-services-for-cpa-firms",
-  /** The SECONDARY offer: a dedicated person on our payroll. */
+  /** The SECONDARY option, linked from the footer and one line on Home. */
   staffing: "/hire-dedicated-staff",
   pricing: "/bookkeeping-and-accounting-services#pricing",
   howItWorks: "/how-it-works",
@@ -124,14 +124,18 @@ export const microcopy = {
  *
  * Pricing is deliberately not a top-level item: it lives on the Services page,
  * and every Pricing link points at routes.pricing.
+ *
+ * Two links are left out on purpose. Dedicated Staff is a secondary option and
+ * lives in the footer only. Resources is hidden until articles are published:
+ * when they are, add { label: "Resources", href: routes.blog } here and in the
+ * footer below. The /blog page itself still works.
  */
 export const mainNav = [
+  { label: "For CPA Firms", href: routes.servicesForFirms },
   { label: "Services", href: routes.services },
-  { label: "Dedicated Staff", href: routes.staffing },
   { label: "How It Works", href: routes.howItWorks },
   { label: "Security", href: routes.security },
   { label: "About", href: routes.about },
-  { label: "Resources", href: routes.blog },
 ] as const;
 
 /** The mobile menu carries two extra links that the desktop bar does not. */
@@ -145,20 +149,16 @@ export const mobileNavExtra = [
 /* ------------------------------------------------------------------ */
 
 export const footer = {
-  blurb: [
-    "Bookkeeping and accounting services for US businesses and firms.",
-    "And dedicated staff through us, when you would rather build your own team.",
-  ],
+  blurb: "Outsourced accounting partner for US CPA and accounting firms.",
   columns: [
     {
       heading: "Company",
       links: [
-        { label: "Services", href: routes.services },
-        { label: "Dedicated staff", href: routes.staffing },
         { label: "For CPA firms", href: routes.servicesForFirms },
+        { label: "Services", href: routes.services },
         { label: "About", href: routes.about },
         { label: "Security", href: routes.security },
-        { label: "Resources", href: routes.blog },
+        { label: "Dedicated staff", href: routes.staffing },
       ],
     },
     {
@@ -177,24 +177,20 @@ export const footer = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* The price block (spec 7.1.5) - one component, used on Home and      */
-/* Services. The single strongest differentiator on the site.          */
+/* The pricing block for partner pages: Home, Services and For CPA      */
+/* firms. Dedicated staff has its own version in content/staffing.ts.  */
 /* ------------------------------------------------------------------ */
 
 export const scopeBlock = {
   h2: "What it costs, and how we agree it.",
   intro:
-    "We do not publish a rate card. A business with one set of books and a firm with forty clients need different things, so we scope your actual work on a short call and put the price in writing before you commit to anything.",
+    "Every firm sends us different work, so the price is quoted in writing after a call. The quote is based on the work: the number of clients, the volume and the hours. You see it before you commit to anything.",
   includedHeading: "Included in every engagement, at no extra cost:",
   included: [
-    "Salary, taxes and benefits",
-    "A laptop and a second monitor",
-    "A desk in a secure, access-controlled office",
-    "Power and internet backup",
-    "A team lead who oversees their work",
-    "Ongoing US GAAP and software training",
-    "A free replacement if the fit is wrong",
-    `${terms.noticeDays} days notice to cancel, any time`,
+    "Team lead review before the work reaches you",
+    "Software training for our team",
+    "Leave cover, so your work does not stop",
+    `${terms.noticeDays} days’ notice to cancel, any time`,
   ],
   notIncludedHeading: "Not included, and we will not pretend otherwise:",
   notIncluded: [
@@ -204,7 +200,7 @@ export const scopeBlock = {
     "Full US-hours coverage from 9am to 5pm Eastern, which is a night shift in India and is quoted separately",
   ],
   buttonLabel: microcopy.startPilot,
-  linkLabel: "See exactly what is included",
+  linkLabel: "See all our services",
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -212,8 +208,8 @@ export const scopeBlock = {
 /* ------------------------------------------------------------------ */
 
 export const closingCta = {
-  h2: "Find out what one bookkeeper would do for your firm.",
-  body: "A 20-minute video call. We will tell you what it costs, how many of your clients one person could carry, and whether we are the right fit - including if we are not.",
+  h2: "See what we can take off your firm’s plate.",
+  body: "A 20-minute video call about your clients, your software and the work you want to send. We will tell you if we are the right fit, and we will tell you if we are not.",
   buttonLabel: microcopy.bookCall,
   linkLabel: "Or try us on real work with a free 10-hour pilot",
   linkHref: routes.freePilot,
@@ -274,8 +270,8 @@ export const notFound = {
   h1: "That page has moved, or never existed.",
   body: "Sorry about that. Here are the pages most people are looking for.",
   links: [
+    { label: "Outsourced accounting for CPA firms", href: routes.servicesForFirms },
     { label: "Bookkeeping and accounting services", href: routes.services },
-    { label: "Hire dedicated staff", href: routes.staffing },
     { label: "How it works", href: routes.howItWorks },
     { label: microcopy.bookCall, href: routes.bookACall },
   ],
@@ -300,7 +296,7 @@ export const thankYouCall = {
     "Nothing to prepare, nothing to send, no forms. If you need to move the time, use the reschedule link in your invitation.",
   waitHeading: "While you wait",
   waitLinks: [
-    { label: "How the process works, day by day", href: routes.howItWorks },
+    { label: "How our partnership works", href: routes.howItWorks },
     { label: "How we protect your clients’ data", href: routes.security },
     { label: "What it costs", href: routes.pricing },
   ],
@@ -313,7 +309,7 @@ export const thankYouPilot = {
   body2: `If it is urgent, email ${site.email} and say so in the subject line.`,
   listHeading: "In the meantime",
   list: [
-    { label: "How the process works", href: routes.howItWorks },
+    { label: "How our partnership works", href: routes.howItWorks },
     { label: "How we protect your clients’ data", href: routes.security },
     {
       label: "Book a call instead, if you would rather just talk",

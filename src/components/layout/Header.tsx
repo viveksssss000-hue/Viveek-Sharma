@@ -84,7 +84,7 @@ export function Header() {
             {mainNav.map((item) => {
               const current =
                 pathname === item.href ||
-                (item.href === routes.blog && pathname.startsWith("/blog"));
+                ((item.href as string) === routes.blog && pathname.startsWith("/blog"));
               return (
                 <li key={item.href}>
                   <Link

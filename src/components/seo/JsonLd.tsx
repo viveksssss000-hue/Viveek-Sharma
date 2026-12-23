@@ -40,7 +40,7 @@ export function OrganizationSchema() {
         url: site.url,
         logo: `${site.url}/brand/mark-ink-512.png`,
         description:
-          "Trained, dedicated bookkeepers in India for US CPA and accounting firms. They work inside your software, on your clients, for a published monthly price.",
+          "Outsourced accounting partner for US CPA and accounting firms. Our team in India does the bookkeeping and accounting work inside the firm's own software and returns it for the firm's review.",
         email: site.email,
         address: {
           "@type": "PostalAddress",
@@ -73,14 +73,13 @@ export function WebSiteSchema() {
 }
 
 /**
- * Service schema for the Services page. One of the few places where publishing
- * a price gives a direct structured-data advantage, so the offers block carries
- * the real monthly figure.
+ * Service schema. The defaults describe the For CPA Firms page. No offers block,
+ * because prices are quoted after a call and not published.
  */
 export function ServiceSchema({
-  name = "Dedicated offshore bookkeeping for US accounting firms",
-  serviceType = "Bookkeeping",
-  description = "One dedicated bookkeeper, working only for your firm, inside your own software: reconciliations, payables, receivables, month-end close and cleanup work, handed back to you for review.",
+  name = "Outsourced accounting for US CPA firms",
+  serviceType = "Accounting",
+  description = "Monthly client bookkeeping, busy season overflow and cleanup projects for CPA firms, done by our team inside the firm's own software and returned for the firm's review.",
   path = routes.servicesForFirms,
 }: {
   name?: string;

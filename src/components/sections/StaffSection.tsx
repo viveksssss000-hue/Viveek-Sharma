@@ -8,16 +8,12 @@ import { routes } from "@/content/global";
 import { staff, staffProfilesConfirmed } from "@/content/home";
 
 /**
- * "Meet the kind of bookkeeper you would hire" (spec 7.1.6, component 4.4.5).
+ * The team behind the work: who they are and the standard they meet.
  *
- * This component is close to unique in this market and is a core
- * differentiator: not one competitor reviewed shows the buyer who they would
- * actually be hiring before the sales call.
- *
- * IT ALSO CARRIES THE SITE'S MOST IMPORTANT HONESTY GUARD.
+ * IT CARRIES THE SITE'S MOST IMPORTANT HONESTY GUARD.
  * Publishing invented people would destroy the exact trust this section exists
  * to create. So while `staffProfilesConfirmed` is false, the page renders the
- * hiring standard instead - one honest card describing the bar every bookkeeper
+ * team standard instead - one honest card describing the bar everyone
  * meets, inventing nobody. Flip the flag only when all three profiles describe
  * real team members who have given permission, with real photographs.
  */
@@ -25,9 +21,9 @@ export function StaffSection() {
   return (
     <Section tone="paper">
       <div className="max-w-text">
-        <h2>{staffProfilesConfirmed ? staff.h2 : staff.h2Fallback}</h2>
+        <h2>{staff.h2}</h2>
         <p className="mt-4 measure text-lead text-ink-muted">
-          {staffProfilesConfirmed ? staff.intro : staff.hiringStandard.closing}
+          {staffProfilesConfirmed ? staff.intro : staff.introFallback}
         </p>
       </div>
 
@@ -81,10 +77,10 @@ export function StaffSection() {
       ) : (
         <div className="mt-12 max-w-text rounded-[16px] border border-border bg-surface p-6 shadow-rest lg:p-8">
           <h3 className="font-sans text-h4 font-semibold">
-            {staff.hiringStandard.h4}
+            {staff.standard.h4}
           </h3>
           <ul className="mt-6 grid gap-4">
-            {staff.hiringStandard.points.map((point) => (
+            {staff.standard.points.map((point) => (
               <li key={point} className="flex items-start gap-3">
                 <CheckIcon size={20} className="mt-1 text-fern" />
                 <span className="text-body">{point}</span>

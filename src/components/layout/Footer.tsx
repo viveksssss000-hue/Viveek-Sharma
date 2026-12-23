@@ -26,10 +26,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo height={36} variant="reversed" />
             <p className="mt-6 max-w-[34ch] text-body text-paper">
-              {footer.blurb[0]}
-            </p>
-            <p className="mt-2 max-w-[34ch] text-small text-paper/70">
-              {footer.blurb[1]}
+              {footer.blurb}
             </p>
           </div>
 

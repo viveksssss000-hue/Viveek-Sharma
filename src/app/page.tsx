@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { FAQ } from "@/components/sections/FAQ";
 import { GrowthGlow } from "@/components/brand/Decor";
-import { PathChooser } from "@/components/sections/PathChooser";
+import { PartnershipSteps } from "@/components/sections/PartnershipSteps";
 import { ScopeBlock } from "@/components/sections/ScopeBlock";
 import { Section, Eyebrow } from "@/components/sections/Section";
 import { StaffSection } from "@/components/sections/StaffSection";
@@ -16,6 +16,7 @@ import { FaqSchema } from "@/components/seo/JsonLd";
 import { routes } from "@/content/global";
 import {
   dayOneWork,
+  dedicatedLine,
   faqHeading,
   faqs,
   hero,
@@ -98,23 +99,12 @@ export default function HomePage() {
                 {hero.lead}
               </p>
 
-              <p className="mt-4 measure text-body text-ink-muted enter enter-3">
-                {hero.intro}
-              </p>
-
-              <div className="enter enter-4">
+              <div className="enter enter-3">
                 <HeroCtas />
               </div>
 
               <p className="mt-4 text-small text-ink-muted">
-                {hero.reassurance.before}
-                <Link
-                  href={hero.reassurance.linkHref}
-                  className="text-fern underline decoration-2 underline-offset-2 hover:decoration-[3px]"
-                >
-                  {hero.reassurance.linkLabel}
-                </Link>
-                {hero.reassurance.after}
+                {hero.reassurance}
               </p>
             </div>
 
@@ -135,10 +125,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 1b - The chooser. One question, two paths, so the right visitor
-          lands on the right page instead of both offers pitching at
-          everyone (client decision, 23 November). */}
-      <PathChooser />
+      {/* 1b - How the partnership works: the firm sends the work, our team
+          does it, the firm reviews it and keeps the client. */}
+      <PartnershipSteps />
 
       {/* 2 - The problem, in her words. No icons: just words, so it reads like
           a letter rather than a brochure. */}
@@ -176,7 +165,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 3 - How it works, in three steps. */}
+      {/* 3 - Getting started, in three steps. */}
       <Section tone="paper">
         <h2 className="max-w-text">{threeSteps.h2}</h2>
 
@@ -219,10 +208,10 @@ export default function HomePage() {
       {/* 4 - What is included, and how pricing is agreed. */}
       <ScopeBlock page={routes.home} />
 
-      {/* 5 - Meet the kind of bookkeeper you would hire. */}
+      {/* 5 - The team behind the work. */}
       <StaffSection />
 
-      {/* 6 - What the bookkeeper actually does. */}
+      {/* 6 - The work a firm can send us. */}
       <Section tone="sand">
         <h2 className="max-w-text">{dayOneWork.h2}</h2>
 
@@ -280,6 +269,19 @@ export default function HomePage() {
       {/* 10 - FAQ. First item open. Carries FAQPage structured data. */}
       <FAQ heading={faqHeading} faqs={faqs} firstOpen />
       <FaqSchema faqs={faqs} />
+
+      {/* The secondary option gets exactly one line on this page. */}
+      <Section tone="sand" width="prose" tight>
+        <p className="text-center text-lead">
+          {dedicatedLine.text}{" "}
+          <Link
+            href={dedicatedLine.href}
+            className="text-fern underline decoration-2 underline-offset-4 hover:decoration-[3px]"
+          >
+            {dedicatedLine.linkLabel}
+          </Link>
+        </p>
+      </Section>
 
       {/* 11 - The shared closing band. */}
       <ClosingCTA />

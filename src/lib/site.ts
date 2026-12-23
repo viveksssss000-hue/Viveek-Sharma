@@ -41,7 +41,7 @@ export const site = {
    * (tryacowork.com), because that is what they actually are.
    */
   tagline:
-    "Reliable bookkeeping, accounting services, and dedicated offshore talent for growing businesses and US accounting firms.",
+    "Outsourced accounting partner for US CPA and accounting firms.",
   domain: "www.tryacowork.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.tryacowork.com",
 

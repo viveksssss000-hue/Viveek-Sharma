@@ -1,5 +1,5 @@
 /**
- * Services page copy (spec 7.2). URL: /bookkeeping-services-for-cpa-firms
+ * For CPA Firms - the MAIN sales page. URL: /bookkeeping-services-for-cpa-firms
  *
  * The deep, keyword-targeted page and the longest on the site - 1,400 to 1,800
  * words of real content. The URL is deliberately long because it matches the
@@ -12,28 +12,28 @@
 
 
 export const header = {
-  eyebrow: "Bookkeeping services for CPA and accounting firms",
-  h1: "Outsourced bookkeeping for CPA firms, by one dedicated person.",
+  eyebrow: "For CPA and accounting firms",
+  h1: "The accounting team behind your CPA firm.",
   intro:
-    "You assign the clients. Your bookkeeper does the reconciliations, the payables, the receivables and the month-end close inside your own software, on your own process, and hands the work back to you for review. No shared teams, no rotating staff, no work leaving your systems.",
+    "Send us your clients’ monthly books, overflow work or cleanups. We do the work and you stay in charge.",
 } as const;
 
 /* --- Section 2: The three ways firms use us (7.2.3) ---------------- */
 
 export const threeWays = {
-  h2: "Three ways firms use a dedicated bookkeeper.",
+  h2: "Three ways to work with us.",
   cards: [
     {
-      h4: "Ongoing client bookkeeping",
-      body: "The arrangement most firms choose. Your bookkeeper takes a portfolio of your clients - typically 8 to 15 small business clients for a full-time person, depending on transaction volume - and runs their books every month, all year.",
+      h4: "Monthly client bookkeeping",
+      body: "You assign the clients. Our team does their books every month, all year, in your software and on your process. Each month the work comes back to you for final review.",
     },
     {
-      h4: "Overflow and season capacity",
-      body: "For firms that need hands from January to April, or during a client’s year-end. Start part-time, scale to full-time for the season, and scale back. We need three weeks notice to add a person.",
+      h4: "Busy season overflow",
+      body: "For firms with too much work from January to April, or at a client’s year-end. Send us more in the busy months and less after. Please tell us three weeks before you need the extra help.",
     },
     {
       h4: "Cleanup and catch-up projects",
-      body: "A client who has not reconciled since March, or a set of books you inherited. We quote these as a project with a fixed hour estimate, and you approve the estimate before anyone starts.",
+      body: "A client who has not reconciled since March, or messy books you took over. We quote these as a project with a fixed hour estimate. You approve the estimate before we start.",
     },
   ],
 } as const;
@@ -43,7 +43,7 @@ export const threeWays = {
  * screen reader. This is the section that earns the search rankings.     */
 
 export const taskGroups = {
-  h2: "Exactly what your bookkeeper does.",
+  h2: "Work you can send us.",
   groups: [
     {
       h3: "Daily and weekly work",
@@ -149,7 +149,7 @@ export const software = {
     { label: "Sales tax", items: ["Avalara", "TaxJar"] },
   ],
   closing:
-    "Using something not on this list? We will train your bookkeeper on it during onboarding at no charge.",
+    "Using something not on this list? We will train our team on it during setup at no charge.",
 } as const;
 
 /* --- Section 6: What we do not do (7.2.7, replaced by CO-02) ------ *
@@ -181,7 +181,7 @@ export const boundaries = {
     "Going around your firm to your clients. A client you bring through your firm stays yours - we will never approach them to work with us directly.",
   ],
   closing:
-    "That last point matters more than it might look. Some providers sell to firms and to small businesses at the same time. We do not, and we never will.",
+    "That last point matters. We also help some businesses that come to us directly. But a client you send us through your firm is your client, and it stays that way.",
 } as const;
 
 /* --- Section 7: Fit (7.2.8) -------------------------------------- *
@@ -192,25 +192,25 @@ export const fit = {
   good: {
     h4: "It works well when",
     items: [
-      "You have at least 20 hours a week of bookkeeping you would happily hand over",
+      "You have client bookkeeping you would happily send out, every month or every busy season",
       "Your clients are mostly on cloud accounting software",
-      "You have a way you like things done, even if it is not written down yet - we will write it down with you",
-      "You are willing to spend two or three hours in the first two weeks getting someone up to speed",
-      "You want the same person for years, not a different person each month",
+      "You have a way you like things done. If it is not written down yet, we will write it down with you",
+      "You can spend about two hours in the first two weeks helping us set up",
+      "You want one partner who learns how your firm works, and you want to keep the final review",
     ],
   },
   bad: {
     h4: "It does not work well when",
     items: [
-      "You need fewer than 10 hours a week - a dedicated person is the wrong shape for that",
+      "You only have a few hours of work now and then, with nothing regular to send",
       "All the work is on desktop software with no remote access and no plan to change",
-      "You need someone to make judgement calls without review, which no outsourced provider should ever do",
+      "You want us to make judgement calls without your review, which no outsourced provider should ever do",
       "You need tax return preparation, which we do not offer",
-      "You want the cheapest hourly rate available - there are offshore providers racing to the bottom on price, and we are not competing with them",
+      "You want the cheapest hourly rate you can find. We are not competing on that",
     ],
   },
   closing:
-    "If you are reading the right-hand column and recognising your firm, tell us on the call and we will say so. We will also tell you if we think you should wait.",
+    "If the second list sounds like your firm, tell us on the call. We will be honest about it. We will also tell you if we think you should wait.",
 } as const;
 
 /* --- Section 8: FAQ for this page (7.2.9) ------------------------- */
@@ -219,19 +219,19 @@ export const faqHeading = "Questions about the work itself.";
 
 export const faqs = [
   {
-    q: "How many clients can one bookkeeper handle?",
-    a: "For a full-time person, usually 8 to 15 small business clients, depending on transaction volume and how clean the books are. A client with 40 transactions a month and one bank account is very different from a restaurant with three locations and daily deposits. We will estimate it properly on the call, based on your actual client list.",
+    q: "How many clients can we send you?",
+    a: "It depends on the volume and how clean the books are. A client with 40 transactions a month and one bank account is very different from a restaurant with three locations and daily deposits. We look at your actual client list, estimate the hours and start with a few clients. We are a new firm, so if it is more than we can do well, we will tell you.",
   },
   {
     q: "Who sets up the process document?",
-    a: "We do, with you, in the first week. It is usually four to six pages: your chart of accounts conventions, your close checklist, your naming conventions, how you want questions asked, and what must never be done without asking you. You review and approve it. It becomes the training document for any future person on your account, which is what makes replacement painless.",
+    a: "We do, with you, during setup. It is usually four to six pages. It covers your chart of accounts, your close checklist, your naming rules, how you want questions asked, and what we must never do without asking you. You review it and approve it. Everyone on our team who works on your clients follows it.",
   },
   {
-    q: "What happens when my bookkeeper is on leave?",
-    a: "You will know their leave calendar in advance. For planned leave, a trained backup from our team covers the work using your process document. For unplanned absence, the team lead covers it. You are not billed extra for cover.",
+    q: "What happens when someone on your team is on leave?",
+    a: "The work continues. For planned leave, a trained backup from our team covers it using your process document. For unplanned absence, the team lead covers it. You are not billed extra for cover.",
   },
   {
-    q: "Can we start with a cleanup project before committing to a monthly person?",
-    a: "Yes, and many firms do. We quote the cleanup as a fixed hour estimate, you approve it, and if it goes well you convert to a monthly arrangement with the same person. The free 10-hour pilot can be spent on a cleanup.",
+    q: "Can we start with a cleanup project before sending monthly work?",
+    a: "Yes. We quote the cleanup as a fixed hour estimate and you approve it. If it goes well, you can then send us monthly work. You can also use the free 10-hour pilot on a cleanup.",
   },
 ] as const;

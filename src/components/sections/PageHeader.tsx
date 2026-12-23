@@ -4,6 +4,7 @@ import { BandBars } from "@/components/brand/Decor";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/sections/Section";
 import { microcopy, routes } from "@/content/global";
+import { cn } from "@/lib/utils";
 
 /**
  * The standard page header: eyebrow, the page's single H1, one lead paragraph,
@@ -16,11 +17,14 @@ import { microcopy, routes } from "@/content/global";
 export function PageHeader({
   eyebrow,
   h1,
+  note,
   intro,
   cta,
 }: {
   eyebrow?: string;
   h1: string;
+  /** One stronger line between the H1 and the intro. */
+  note?: string;
   intro: string;
   /** "book" adds the primary button. Omit on pages that end in a form. */
   cta?: "book";
@@ -40,7 +44,14 @@ export function PageHeader({
         <div>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           <h1 className={eyebrow ? "mt-4" : undefined}>{h1}</h1>
-          <p className="mt-6 measure text-lead text-ink-muted">{intro}</p>
+          {note && (
+            <p className="mt-6 measure text-lead font-semibold text-fern">
+              {note}
+            </p>
+          )}
+          <p className={cn("measure text-lead text-ink-muted", note ? "mt-4" : "mt-6")}>
+            {intro}
+          </p>
 
           {cta === "book" && (
             <div className="mt-8">
