@@ -220,7 +220,7 @@ export const faqHeading = "Questions about the work itself.";
 export const faqs = [
   {
     q: "How many clients can we send you?",
-    a: "It depends on the volume and how clean the books are. A client with 40 transactions a month and one bank account is very different from a restaurant with three locations and daily deposits. We look at your actual client list, estimate the hours and start with a few clients. We are a new firm, so if it is more than we can do well, we will tell you.",
+    a: "It depends on the volume and how clean the books are. A client with 40 transactions a month and one bank account is very different from a restaurant with three locations and daily deposits. We look at your actual client list, estimate the hours and start with a few clients. If it is more than we can do well, we will tell you.",
   },
   {
     q: "Who sets up the process document?",

@@ -163,30 +163,34 @@ export const howWeHire = {
  *
  * No numbers are claimed here - no team size, no client count, no capacity
  * limit - because none of those are confirmed and spec 3.7 bans them until they
- * are. The honesty does the work instead.                                   */
+ * are. The honesty does the work instead.
+ *
+ * 23 Dec 2026: at the client's request the copy no longer says the firm is
+ * new. It leads with the team's experience (7+ years each, client-stated) and
+ * still claims no clients, logos or case studies.                           */
 
 export const newFirm = {
-  h2: "We are new. Here is what that costs you, and what it buys you.",
+  h2: "A senior team. Here is what you get, and what you do not.",
   intro:
-    "You are going to notice we have no client logos and no counter on the home page. We would rather explain that than decorate around it.",
+    "Everyone who works on your clients’ books has more than seven years in US accounting and bookkeeping. We take on a small number of firms at a time, so that experience goes into your work instead of being spread thin.",
   buys: {
-    h4: "What being new buys you",
+    h4: "What you get",
     items: [
       "You will not be client four hundred. When something goes wrong you will be talking to the people who can fix it.",
       "We have no template to protect, so the process gets built around how your firm already works rather than the other way round.",
-      "We publish our setup timeline and our service commitments, because we have no scale to point at instead. You can hold us to them.",
+      "We publish our setup timeline and our service commitments in writing. You can hold us to them.",
     ],
   },
   costs: {
-    h4: "What it costs you",
+    h4: "What you do not get",
     items: [
-      "No decade of case studies to read. What we offer instead is ten hours of real work on your real books, free, which tells you more than a case study would.",
+      "No case studies to read. What we offer instead is ten hours of real work on your real books, free, which tells you more than a case study would.",
       "No SOC 2 report. We say exactly what we do and do not hold on our security page rather than implying otherwise.",
-      "If you need a large team at short notice, we are not the right firm yet. We will tell you that on the call, not in month three.",
+      "If you need a large team at short notice, we are not the right firm. We will tell you that on the call, not in month three.",
     ],
   },
   closing:
-    "If a long client list is what you need to see before you commit, we are not there yet and we will not pretend to be. If you need a careful team doing your clients’ books properly from the first month, we can do that now.",
+    "If you need a careful, experienced team doing your clients’ books properly from the first month, we can do that now. The quickest way to check is the free pilot.",
   links: {
     security: { label: "what we do and do not claim", href: routes.security },
     pilot: { label: "the free 10-hour pilot", href: routes.freePilot },

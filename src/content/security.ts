@@ -211,7 +211,7 @@ export const obligations = {
 export const notClaimed = {
   h2: "What we do not claim.",
   intro:
-    "We are a young firm and we would rather tell you what we have not got than let you assume.",
+    "We would rather tell you what we do not hold than let you assume.",
   items: [
     "We do not hold a SOC 2 report yet.",
     "We are not ISO 27001 certified.",
