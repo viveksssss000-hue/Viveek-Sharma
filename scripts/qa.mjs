@@ -90,7 +90,7 @@ const PLACEHOLDERS = ["[CONFIRM", "TODO(", "PLACEHOLDER", "Photograph needed", "
  */
 const APPROVED_AUDIT_CONTEXTS = [
   // (a) the Services page exclusions list
-  "Making audit judgements",
+  "Making audit judgments",
   // (b) the "what does not apply to us" block on /security
   "apply to audits of public companies",
   "if your firm audits public companies",
@@ -161,7 +161,7 @@ const EXCLUSION_ITEMS = [
   "Tax return preparation or review",
   "Signing off on anything",
   "Reaching accounting conclusions",
-  "Making audit judgements",
+  "Making audit judgments",
   "Talking to your clients",
   "Holding your clients",
   "Going around your firm to your clients",

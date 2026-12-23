@@ -1,6 +1,6 @@
 ---
 title: Terms of Service
-updated: 2026-12-13
+updated: 2026-12-23
 status: draft
 ---
 
@@ -29,11 +29,8 @@ page says to confirm your own position, it means it.
 
 ## Prices and figures
 
-The monthly prices published on this site are the prices we currently offer. They
-are an offer to discuss, not a binding quotation: what you would actually pay is
-fixed in a written service agreement, and depends on the arrangement you and we
-agree. We may change published prices at any time, and doing so does not change a
-price already agreed with a client in writing.
+We do not publish prices on this site. Your price is set out in a written quote
+and fixed in a signed service agreement.
 
 The service commitments published on the How It Works page are commitments we
 intend to keep and expect to be held to. They become contractual only when they
@@ -41,9 +38,7 @@ appear in a signed service agreement.
 
 External statistics on this site are quoted with their source and the year. We
 believe them to be accurate as published, but we did not produce them and we do
-not warrant them. Comparison figures - such as the cost of employing a bookkeeper
-in the United States - are estimates using published wage data, and your own
-costs will differ.
+not warrant them.
 
 ## Acceptable use
 
@@ -63,7 +58,7 @@ We may block access to anyone doing any of the above.
 
 ## The forms
 
-The forms on this site are for genuine enquiries. Sending an enquiry does not
+The forms on this site are for genuine inquiries. Sending an inquiry does not
 oblige us to accept your firm as a client, and it does not oblige you to
 anything either. The free pilot is offered on the terms described on its own
 page, including the limits set out there, and we may decline a request for it.
@@ -88,7 +83,7 @@ We do not control those sites and we are not responsible for what is on them.
 
 We try to keep the site up and correct, but we do not promise it will be
 uninterrupted or error-free. We may change, suspend or withdraw any part of it,
-including published prices and pages, at any time.
+including pages, at any time.
 
 ## Limitation of liability
 

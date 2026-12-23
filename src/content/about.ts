@@ -75,7 +75,7 @@ export const whereWeAre = {
     [
       `We are in ${site.officeCity}, India, in our own office.`,
       site.teamSizeStatement,
-      "We work early Indian hours so that our mornings overlap your mornings.",
+      "We work evening hours in India so that we overlap your mornings.",
     ]
       .filter(Boolean)
       .join(" "),

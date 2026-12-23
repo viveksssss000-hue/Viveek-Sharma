@@ -48,7 +48,7 @@ export const taskGroups = {
     {
       h3: "Daily and weekly work",
       items: [
-        "Categorising and coding transactions to your chart of accounts",
+        "Categorizing and coding transactions to your chart of accounts",
         "Bank and credit card reconciliations",
         "Entering and coding bills in Bill.com, QuickBooks or Xero",
         "Preparing payment runs for your approval",
@@ -62,7 +62,7 @@ export const taskGroups = {
       h3: "Month-end close",
       items: [
         "Working your close checklist, in your order",
-        "Prepaid expense schedules and amortisation",
+        "Prepaid expense schedules and amortization",
         "Accrual entries for known unbilled costs",
         "Fixed asset register updates and depreciation entries",
         "Payroll journals reconciled to the ADP, Gusto or Paychex report",
@@ -170,12 +170,12 @@ export const software = {
 export const boundaries = {
   h2: "What we do not do.",
   intro:
-    "We would rather lose an enquiry than take work we are not the right firm for.",
+    "We would rather lose an inquiry than take work we are not the right firm for.",
   items: [
     "Tax return preparation or review. We do not prepare 1040s, 1120s, 1065s or any other return.",
     "Signing off on anything. Review and sign-off is your firm’s work and cannot be outsourced.",
-    "Reaching accounting conclusions. We do not write technical memos or position papers that decide a treatment. That judgement is your firm’s and it stays there.",
-    "Making audit judgements. We do not determine materiality, conclude on going concern, or decide whether audit evidence is sufficient.",
+    "Reaching accounting conclusions. We do not write technical memos or position papers that decide a treatment. That judgment is your firm’s and it stays there.",
+    "Making audit judgments. We do not determine materiality, conclude on going concern, or decide whether audit evidence is sufficient.",
     "Talking to your clients, unless you specifically ask us to and set it up with them first.",
     "Holding your clients’ data on our own systems. It stays in yours.",
     "Going around your firm to your clients. A client you bring through your firm stays yours - we will never approach them to work with us directly.",
@@ -204,7 +204,7 @@ export const fit = {
     items: [
       "You only have a few hours of work now and then, with nothing regular to send",
       "All the work is on desktop software with no remote access and no plan to change",
-      "You want us to make judgement calls without your review, which no outsourced provider should ever do",
+      "You want us to make judgment calls without your review, which no outsourced provider should ever do",
       "You need tax return preparation, which we do not offer",
       "You want the cheapest hourly rate you can find. We are not competing on that",
     ],

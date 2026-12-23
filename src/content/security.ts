@@ -167,7 +167,7 @@ export const obligations = {
     },
     {
       h4: "For tax return preparation",
-      body: "The rules are stricter. Internal Revenue Code Section 7216 makes unauthorised disclosure of tax return information an offence, and the regulations under it - Treasury Regulation Section 301.7216-3 - require the taxpayer’s signed consent before tax return information is disclosed to a preparer located outside the United States. For individual Form 1040 returns the IRS prescribes the exact consent wording, in Revenue Procedure 2013-14. We do not prepare tax returns, so this does not apply to our work - but if you are considering offshoring tax preparation to anyone, that consent requirement is the first thing to understand.",
+      body: "The rules are stricter. Internal Revenue Code Section 7216 makes unauthorized disclosure of tax return information an offense, and the regulations under it - Treasury Regulation Section 301.7216-3 - require the taxpayer’s signed consent before tax return information is disclosed to a preparer located outside the United States. For individual Form 1040 returns the IRS prescribes the exact consent wording, in Revenue Procedure 2013-14. We do not prepare tax returns. But if your firm also prepares a client’s tax return, Section 7216 may require that client’s signed consent before you share their information with us in India. Please check this with your adviser before you send us work.",
     },
     {
       h4: "What never transfers",

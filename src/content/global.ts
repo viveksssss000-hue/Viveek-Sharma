@@ -194,8 +194,8 @@ export const scopeBlock = {
   ],
   notIncludedHeading: "Not included, and we will not pretend otherwise:",
   notIncluded: [
-    "Software licences stay in your name, because the books should live in your systems, not ours",
-    "Work we are not qualified or authorised to sign off on, including audit opinions",
+    "Software licenses stay in your name, because the books should live in your systems, not ours",
+    "Work we are not qualified or authorized to sign off on, including audit opinions",
     "Hours above the ones agreed, which are quoted in advance and billed only with your written approval",
     "Full US-hours coverage from 9am to 5pm Eastern, which is a night shift in India and is quoted separately",
   ],

@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-updated: 2026-12-13
+updated: 2026-12-23
 status: draft
 ---
 
@@ -39,20 +39,12 @@ tell us nothing about you and are discarded rather than stored.
 
 **No form on this site asks for a phone number.**
 
-## What we collect when you book a call
-
-The calendar on /book-a-call is provided by **Cal.com**. When you book, you give
-your name, work email, firm name and an estimate of hours **to Cal.com**, and we
-receive the booking from them. Cal.com processes that information under its own
-privacy policy as well as our agreement with it, and may set its own cookies
-inside the calendar itself.
-
 ## What we collect automatically
 
 **Analytics.** If, and only if, you press Accept on the cookie notice, we load
 Google Analytics 4, which records your approximate location derived from your IP
 address, your browser and device, the pages you look at, and the site or search
-that sent you. We use it to see which pages lead to enquiries. If you press
+that sent you. We use it to see which pages lead to inquiries. If you press
 Decline, or ignore the notice, **analytics is never loaded and no analytics
 cookie is set.**
 
@@ -72,7 +64,7 @@ which clears the record and shows you the notice again. Clearing your browser
 data also clears it.
 
 If you accept, Google Analytics sets its own cookies to distinguish one visit
-from another. If you book a call, Cal.com may set cookies inside the calendar.
+from another.
 
 One further cookie exists but is not for visitors: when a member of our own team
 signs in to edit the website, a short-lived, strictly necessary cookie is set
@@ -84,14 +76,13 @@ We name them rather than describing them vaguely:
 
 - **Vercel** - hosting. Serves every page and holds the server logs.
 - **Resend** - email delivery. Sends your submission to us, and sends you the
-  acknowledgement.
-- **Cal.com** - the calendar on the booking page.
+  acknowledgment.
 - **Google** - Analytics 4, and only after you accept cookies.
-- **GitHub** - stores the website's own content and code. Your enquiry is not
+- **GitHub** - stores the website's own content and code. Your inquiry is not
   stored there; this matters only because our team signs in to it to edit pages.
 
 Where we connect the forms to a spreadsheet or a customer-record tool so that an
-enquiry is not held in email alone, that destination is added to this list before
+inquiry is not held in email alone, that destination is added to this list before
 it is switched on.
 
 **We do not sell your information, and we do not share it for advertising.** We
@@ -99,7 +90,7 @@ do not add you to a mailing list you did not ask for.
 
 ## Where your information is processed
 
-We are based in Noida, Uttar Pradesh, India, so our team reads and answers your enquiry from
+We are based in Noida, Uttar Pradesh, India, so our team reads and answers your inquiry from
 India. The site is hosted on servers operated by our hosting provider, which may
 be located in the United States, Europe or elsewhere.
 
@@ -119,7 +110,7 @@ place for a particular provider.
 
 ## How long we keep it
 
-- **Enquiries and pilot requests:** twenty-four months from your last contact
+- **Inquiries and pilot requests:** twenty-four months from your last contact
   with us, then deleted. If you become a client, your records are kept under our
   service agreement instead of this policy.
 - **Server logs:** as long as our hosting provider retains them, which is a
@@ -141,7 +132,7 @@ have the right to complain to your national data protection authority.
 **If you are a California resident**, you have the right to know what personal
 information we collect and who receives it, to have it deleted, to correct it,
 and to be free from discrimination for exercising those rights. **We do not sell
-personal information and we do not share it for cross-context behavioural
+personal information and we do not share it for cross-context behavioral
 advertising**, so there is nothing for you to opt out of - but you may still ask
 us to confirm that.
 
@@ -154,7 +145,7 @@ sixteen. We do not knowingly collect information about children.
 
 ## Security
 
-Enquiries reach us by encrypted connection and are held in the accounts named
+Inquiries reach us by encrypted connection and are held in the accounts named
 above, each protected by multi-factor authentication. The controls that apply to
 your *clients'* data, once you are a client, are a different and much longer
 subject, and they are set out on our [security page](/security).

@@ -36,7 +36,7 @@ export const meta: Record<string, Meta> = {
   [routes.howItWorks]: {
     title: "How Our Partnership Works | tryACOwork",
     description:
-      "From first call to finished work in about two weeks. See the four steps, how much of your time we need, and what we commit to in writing.",
+      "From first call to first work in about two weeks. See the four steps, how much of your time we need, and what we commit to in writing.",
   },
   [routes.security]: {
     title: "Is Offshore Bookkeeping Safe? Our Security Controls",

@@ -279,8 +279,8 @@ collections:
             options: [brief, draft, live]
             hint: >
               draft = describes the site accurately but not lawyer-reviewed;
-              live = your adviser has approved it. Only live removes the notice
-              from the top of the page.
+              live = your adviser has approved it. Only brief shows a notice at
+              the top of the page.
           - { name: body, label: Policy, widget: markdown }
       - name: terms
         label: Terms of Service

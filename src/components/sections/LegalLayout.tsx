@@ -10,7 +10,9 @@ import { formatLegalDate, type LegalDoc } from "@/lib/legal";
  *
  * While a document is still the drafting brief rather than the real policy, the
  * notice below says so plainly at the top. Passing a brief off as a policy
- * would be worse than having no page.
+ * would be worse than having no page. A "draft" shows no notice, at the client's
+ * request (23 December 2026). It still means no lawyer has reviewed it, so do not
+ * claim a review anywhere on the site.
  */
 export function LegalLayout({ doc }: { doc: LegalDoc }) {
   return (
@@ -24,17 +26,15 @@ export function LegalLayout({ doc }: { doc: LegalDoc }) {
           </p>
         )}
 
-        {doc.status !== "live" && (
+        {doc.status === "brief" && (
           <div className="mt-8 rounded-[16px] border border-border bg-sand-deep/40 p-6">
             <p className="text-small font-semibold uppercase tracking-[0.08em] text-ochre-text">
-              {doc.status === "brief"
-                ? "Not yet the final document"
-                : "Draft, pending legal review"}
+              Not yet the final document
             </p>
             <p className="mt-3 measure text-body">
-              {doc.status === "brief"
-                ? "What follows is the drafting brief for this page, not a policy. The real document has to be written for this business and checked before the site goes live."
-                : "This document was written from the site's own code, so it describes accurately what this website collects, where it goes and who receives it. It has not been reviewed by a lawyer. Have your own adviser check it before launch, then set its status to live to remove this notice."}
+              What follows is the drafting brief for this page, not a policy. The
+              real document has to be written for this business and checked
+              before the site goes live.
             </p>
           </div>
         )}

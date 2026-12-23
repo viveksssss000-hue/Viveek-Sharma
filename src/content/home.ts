@@ -71,21 +71,21 @@ export const partnership = {
   },
 } as const;
 
-/* --- Section 2: The problem, in the owner's words ------------------- *
+/* --- Section 2: The problem ------------------------------------------ *
  * The three statistics are verified and their attributions MUST stay on the
  * page. An unattributed statistic is worse than none.                    */
 
 export const problem = {
   h2: "You do not have a work problem. You have a people problem.",
-  intro: "Every firm owner we speak to says a version of the same three things.",
+  intro: "Three problems many accounting firms face.",
   columns: [
     {
-      quote: "“I am turning away good clients.”",
+      quote: "Turning away good clients",
       body: "The work is profitable. There is just nobody free to do it.",
       sources: [],
     },
     {
-      quote: "“I cannot find good staff, and when I do, they leave.”",
+      quote: "Good staff are hard to find and keep",
       body: "More than 300,000 US accountants and auditors left their jobs in two years, a 17 percent decline. Finding qualified staff is the number one issue reported by CPA firms of almost every size.",
       sources: [
         "Wall Street Journal, December 2022",
@@ -93,7 +93,7 @@ export const problem = {
       ],
     },
     {
-      quote: "“January to April is breaking my team.”",
+      quote: "January to April overloads the team",
       body: "The bookkeeping backlog does not stop for tax season. It piles up behind it, and the review work lands on you at 10pm.",
       sources: [],
     },
@@ -176,14 +176,14 @@ export const dayOneWork = {
   columns: [
     [
       "Bank and credit card reconciliations",
-      "Transaction categorisation and coding",
+      "Transaction categorization and coding",
       "Accounts payable: bill entry, coding, payment runs",
       "Accounts receivable: invoicing, statements, collections follow-up",
       "Payroll journal entries from ADP, Gusto or Paychex reports",
     ],
     [
       "Month-end close checklists and supporting schedules",
-      "Prepaid, accrual, depreciation and amortisation schedules",
+      "Prepaid, accrual, depreciation and amortization schedules",
       "Sales tax reconciliations and filing preparation",
       "Cleanup and catch-up work on neglected books",
       "Financial statement preparation for your review",
@@ -260,7 +260,7 @@ export const faqs = [
   },
   {
     q: "Do I have to tell my clients?",
-    a: "For bookkeeping work, the AICPA Code of Professional Conduct expects you to inform clients that a third-party service provider may be used, and to take reasonable steps to protect their confidential information. Most firms handle this with a single sentence in their engagement letter. We give you suggested wording on our security page, and our team is bound by confidentiality agreements that cover your clients directly. Note that tax return preparation has stricter rules: the regulations under IRC Section 7216 require signed client consent, in IRS-prescribed wording for individual Form 1040 returns, before tax return information goes to a preparer outside the United States - we do not prepare tax returns, so that rule does not apply to our bookkeeping work. Please confirm your own position with your professional adviser.",
+    a: "For bookkeeping work, the AICPA Code of Professional Conduct expects you to inform clients that a third-party service provider may be used, and to take reasonable steps to protect their confidential information. Most firms handle this with a single sentence in their engagement letter. We give you suggested wording on our security page, and our team is bound by confidentiality agreements that cover your clients directly. Please confirm your own position with your professional adviser. Note that tax return preparation has stricter rules: the regulations under IRC Section 7216 require signed client consent, in IRS-prescribed wording for individual Form 1040 returns, before tax return information goes to a preparer outside the United States. We do not prepare tax returns. But if your firm also prepares a client’s tax return, Section 7216 may require that client’s signed consent before you share their information with us in India. Please check this with your adviser before you send us work.",
   },
   {
     q: "Will you contact our clients?",
@@ -268,7 +268,7 @@ export const faqs = [
   },
   {
     q: "What hours does your team work?",
-    a: "The standard arrangement is an early Indian shift that overlaps your morning, roughly 7:00am to 11:00am Eastern. You can talk to us at the start of your day and find finished work the next morning. Full US-hours coverage is available. It is quoted separately because it is a night shift in India.",
+    a: "Our team in India works an evening shift that overlaps your morning, roughly 7:00am to 11:00am Eastern. You can talk to us at the start of your day and find finished work the next morning. Full US-hours coverage is available. It is quoted separately because it is a night shift in India.",
   },
   {
     q: "How good is your team’s English?",

@@ -13,7 +13,7 @@ import { terms } from "@/lib/site";
 import { routes } from "@/content/global";
 
 export const header = {
-  h1: "From first call to finished work in about two weeks.",
+  h1: "From first call to first work in about two weeks.",
   intro:
     "You send us your clients’ bookkeeping and accounting work. Our team does it, our team lead reviews it, and you do the final review. Here is how we get there, and how much of your time each step needs.",
 } as const;
@@ -85,7 +85,7 @@ export const rhythm = {
 export const commitments = {
   h2: "What we commit to.",
   rows: [
-    { what: "Reply to any question from you", when: "Within 4 working hours, in your business day" },
+    { what: "Reply to any question from you", when: "By the start of your next business day" },
     { what: "Month-end close delivered for review", when: "By the date agreed in your process document" },
     { what: "Team lead review", when: "Before any work reaches you" },
     { what: "Access we no longer need", when: "Removed within one business day of the work ending" },

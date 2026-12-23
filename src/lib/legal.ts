@@ -17,9 +17,9 @@ import { renderMarkdown } from "@/lib/markdown";
  * and when. A generic template gets all of that wrong; these describe what the
  * code actually does.
  *
- * What has NOT been done is legal review. `status: draft` renders a plain notice
- * saying so, and the handover keeps reporting it until the client's own adviser
- * has read it and the status is set to live. Nobody here is a lawyer.
+ * What has NOT been done is legal review. The handover keeps reporting
+ * `status: draft` until the client's own adviser has read it and the status is
+ * set to live. Nobody here is a lawyer.
  *
  * The original boundary still stands for the part that matters: these must end
  * up reviewed by someone qualified, and they must keep describing what this
@@ -43,7 +43,7 @@ export type LegalDoc = {
    *           written from the code, but not reviewed by a lawyer.
    * "live"  - reviewed and approved by the client's own adviser.
    *
-   * The page shows an honest notice for the first two and nothing for the third.
+   * The page shows a notice for "brief" only.
    */
   status: "brief" | "draft" | "live";
   html: string;

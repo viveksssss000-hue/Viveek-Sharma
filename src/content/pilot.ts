@@ -166,7 +166,7 @@ export const bookACall = {
     "A short video call with a real person. We will ask about your firm, your software and the work you want to send us. Then we will tell you honestly if we are a fit and how we would price the work.",
   points: [
     "20 minutes, on video. No slide deck.",
-    "You will speak to someone who can answer technical questions, not a salesperson reading a script.",
+    "You will speak to one of our founders. If you have a technical question we cannot answer on the call, our accounting team will reply in writing.",
     "You will get a written summary afterwards with the price and the honest assessment, whether or not you go ahead.",
     "If we are not right for your firm, we will say so on the call and tell you what to look for instead.",
   ],
@@ -185,7 +185,7 @@ export const bookACall = {
 export const blogIndex = {
   h1: "Resources for firm owners.",
   intro:
-    "Practical writing about offshoring bookkeeping - what it costs, how to manage it, what goes wrong and how to avoid it. Written by us, from doing the work.",
+    "Practical writing about offshoring bookkeeping - what it costs, how to manage it, what goes wrong and how to avoid it.",
   empty:
     "The first articles are being written. In the meantime, the fastest way to get a question answered is a 20-minute call.",
   articleCta: {
